@@ -17,7 +17,8 @@
   --green:#34d399; --orange:#ff9f43; --cyan:#22d3ee; --red:#ff6b6b;
   --radius:22px;
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{touch-action:manipulation}
 html{scroll-behavior:smooth}
 body{font-family:'Tajawal','Cairo',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;line-height:1.9}
 ::selection{background:var(--pink);color:#fff}
@@ -1079,7 +1080,9 @@ document.querySelectorAll('.steps').forEach(s=>{
   }),{threshold:.2}).observe(s);
 });
 
-/* ===== 3D تفاعل مع حركة الماوس ===== */
+/* ===== 3D تفاعل مع حركة الماوس (ماوس فقط — بدون ميّال باللمس) ===== */
+const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(finePointer){
 document.querySelectorAll('.rule,.passage,.stat,.vcard').forEach(card=>{
   card.addEventListener('mousemove',e=>{
     const r=card.getBoundingClientRect();
@@ -1088,6 +1091,7 @@ document.querySelectorAll('.rule,.passage,.stat,.vcard').forEach(card=>{
   });
   card.addEventListener('mouseleave',()=>{card.style.transform='';});
 });
+}
 
 /* ===== أكورديون القطع — ارتفاع ديناميكي بدون أي تقطيع ===== */
 function fitAA(aa){const inn=aa.querySelector('.aa-in')||aa;aa.style.maxHeight=(inn.scrollHeight+40)+'px';}
@@ -1254,6 +1258,7 @@ function renderVocab(g){
   });
 }
 function cardTilt(c){
+  if(!finePointer)return;
   c.addEventListener('mousemove',e=>{
     const r=c.getBoundingClientRect();
     const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
