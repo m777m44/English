@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الوحدة الثانية — Unit 2 | المراجعة المركزة — أستاذ علي الجبوري</title>
+<meta name="description" content="موقع تعليمي تفاعلي احترافي للوحدة الثانية — الصف السادس الإعدادي — قواعد، قطع، مفردات، اختبار تفاعلي">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b1a; --bg2:#0c1228;
+  --card:rgba(255,255,255,.045); --card-border:rgba(255,255,255,.10);
+  --txt:#eef2ff; --muted:#9aa7c7;
+  --gold:#ffd166; --pink:#ff5d8f; --blue:#4da3ff; --violet:#a78bfa;
+  --green:#34d399; --orange:#ff9f43; --cyan:#22d3ee; --red:#ff6b6b;
+  --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal','Cairo',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;line-height:1.9}
+::selection{background:var(--pink);color:#fff}
+
+/* خلفية متحركة */
+.bg-fx{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+  radial-gradient(1200px 700px at 85% -10%, rgba(167,139,250,.18), transparent 60%),
+  radial-gradient(1000px 600px at -10% 30%, rgba(77,163,255,.15), transparent 60%),
+  radial-gradient(900px 600px at 50% 110%, rgba(255,93,143,.14), transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg2))}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 18s ease-in-out infinite alternate}
+.orb.o1{width:480px;height:480px;background:#4da3ff;top:-140px;right:-120px}
+.orb.o2{width:420px;height:420px;background:#a78bfa;bottom:-120px;left:-100px;animation-delay:-6s}
+.orb.o3{width:340px;height:340px;background:#ff5d8f;top:45%;left:55%;animation-delay:-11s;opacity:.3}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,40px) scale(1.12)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:26px 26px}
+
+/* شريط التقدم */
+#progress{position:fixed;top:0;right:0;height:4px;width:0;z-index:99;
+  background:linear-gradient(90deg,var(--gold),var(--pink),var(--violet),var(--cyan));
+  box-shadow:0 0 14px rgba(255,93,143,.7);transition:width .1s linear}
+
+/* التنقل */
+nav{position:fixed;top:0;right:0;left:0;z-index:90;backdrop-filter:blur(18px);
+  background:rgba(7,11,26,.65);border-bottom:1px solid var(--card-border)}
+.nav-in{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.05rem}
+.brand .logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem;
+  background:linear-gradient(135deg,var(--pink),var(--violet));box-shadow:0 6px 20px rgba(255,93,143,.4);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0) rotate(-30deg)}to{transform:scale(1) rotate(0)}}
+.brand small{display:block;color:var(--muted);font-size:.68rem;font-weight:500}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.85rem;padding:7px 14px;border-radius:99px;transition:.25s;border:1px solid transparent}
+.nav-links a:hover,.nav-links a.on{color:#fff;background:rgba(255,255,255,.08);border-color:var(--card-border);transform:translateY(-2px)}
+
+/* الهيرو */
+header{min-height:96vh;display:grid;place-items:center;text-align:center;position:relative;padding:110px 20px 60px}
+.hero-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.badge{font-size:.78rem;font-weight:800;padding:6px 16px;border-radius:99px;border:1px solid var(--card-border);background:rgba(255,255,255,.05);animation:floatUp .8s backwards}
+.badge:nth-child(1){animation-delay:0s;background:rgba(77,163,255,.12);border-color:rgba(77,163,255,.35);color:var(--blue)}
+.badge:nth-child(2){animation-delay:.15s;background:rgba(255,209,102,.12);border-color:rgba(255,209,102,.35);color:var(--gold)}
+.badge:nth-child(3){animation-delay:.3s;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.35);color:var(--green)}
+@keyframes floatUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+h1.title{font-family:'Cairo';font-size:clamp(2.2rem,6vw,4.2rem);font-weight:900;line-height:1.25;
+  background:linear-gradient(120deg,#fff 20%,var(--gold) 45%,var(--pink) 70%,var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;background-size:250% auto}
+@keyframes shine{to{background-position:250% center}}
+.subtitle{color:var(--muted);font-size:1.08rem;max-width:640px;margin:16px auto 34px}
+.hero-3d{perspective:900px;margin:0 auto 30px;width:fit-content}
+.book{width:150px;height:200px;border-radius:16px;position:relative;transform-style:preserve-3d;
+  animation:bookFloat 5s ease-in-out infinite;box-shadow:0 30px 60px rgba(0,0,0,.5);cursor:pointer}
+.book,.book::after{background:linear-gradient(145deg,#ff5d8f,#a78bfa 60%,#4da3ff)}
+.book::after{content:"U2";position:absolute;inset:8px;border-radius:10px;border:2px dashed rgba(255,255,255,.5);
+  display:grid;place-items:center;font-family:'Orbitron';font-size:2.2rem;font-weight:700;color:#fff;backdrop-filter:blur(4px)}
+.book::before{content:"";position:absolute;right:-18px;top:6px;bottom:6px;width:18px;border-radius:8px;
+  background:linear-gradient(#c2436f,#6d5bd0);transform:rotateY(80deg)}
+@keyframes bookFloat{0%,100%{transform:rotateY(-24deg) rotateX(10deg) translateY(0)}50%{transform:rotateY(24deg) rotateX(-6deg) translateY(-18px)}}
+.hero-stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.stat{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:14px 26px;min-width:130px;
+  transform-style:preserve-3d;transition:transform .3s}
+.stat:hover{transform:rotateX(10deg) rotateY(-8deg) translateY(-4px)}
+.stat b{font-family:'Orbitron';font-size:1.7rem;display:block;background:linear-gradient(90deg,var(--gold),var(--pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.8rem;font-weight:700}
+.scroll-hint{margin-top:44px;color:var(--muted);font-size:.85rem;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+
+/* الأقسام */
+.wrap{max-width:1180px;margin:auto;padding:70px 22px}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head .kicker{font-size:.8rem;font-weight:800;letter-spacing:.5px;padding:6px 18px;border-radius:99px;display:inline-block;margin-bottom:14px}
+.sec-head h2{font-family:'Cairo';font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900}
+.sec-head p{color:var(--muted);max-width:620px;margin:10px auto 0}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* بطاقة القاعدة */
+.rule{border-radius:var(--radius);border:1px solid var(--card-border);background:var(--card);
+  backdrop-filter:blur(14px);overflow:hidden;margin-bottom:46px;transform-style:preserve-3d;
+  transition:box-shadow .4s,transform .15s;position:relative}
+.rule::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--ac,linear-gradient(90deg,var(--pink),var(--violet)))}
+.rule:hover{box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.rule-top{display:flex;align-items:center;gap:16px;padding:24px 26px 8px;flex-wrap:wrap}
+.rule-ico{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:1.8rem;flex-shrink:0;
+  background:linear-gradient(135deg,var(--pink),var(--violet));box-shadow:0 10px 26px rgba(0,0,0,.4);
+  animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.rule-top h3{font-family:'Cairo';font-size:1.35rem;font-weight:900}
+.rule-top .en{color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;direction:ltr}
+.rule-num{margin-inline-start:auto;font-family:'Orbitron';font-size:2.4rem;font-weight:700;opacity:.16}
+.rule-body{padding:14px 26px 30px}
+
+/* شريط الصيغة */
+.formula{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+  background:rgba(0,0,0,.28);border:1px dashed rgba(255,255,255,.2);border-radius:16px;
+  padding:20px 16px;margin:10px 0 22px;perspective:700px}
+.chip{font-family:'Orbitron','Cairo';direction:ltr;font-weight:700;font-size:1rem;padding:11px 20px;border-radius:12px;
+  color:#fff;transform-style:preserve-3d;animation:chipIn .7s backwards cubic-bezier(.2,1.4,.4,1);white-space:nowrap;
+  box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s}
+.chip small{display:block;font-family:'Tajawal';font-size:.66rem;opacity:.85;letter-spacing:0}
+.chip:hover{transform:translateY(-6px) rotateX(14deg) scale(1.06);box-shadow:0 16px 34px rgba(0,0,0,.5)}
+.c1{background:linear-gradient(135deg,#ff5d8f,#ff80ab);animation-delay:0s}
+.c2{background:linear-gradient(135deg,#a78bfa,#7c3aed);animation-delay:.12s}
+.c3{background:linear-gradient(135deg,#4da3ff,#2563eb);animation-delay:.24s}
+.c4{background:linear-gradient(135deg,#34d399,#059669);animation-delay:.36s}
+.c5{background:linear-gradient(135deg,#ffd166,#f59e0b);animation-delay:.48s;color:#3b2b00}
+.c6{background:linear-gradient(135deg,#22d3ee,#0891b2);animation-delay:.6s}
+.plus{font-family:'Orbitron';color:var(--muted);font-size:1.25rem;animation:chipIn .7s .3s backwards}
+@keyframes chipIn{from{opacity:0;transform:translateY(24px) rotateX(60deg)}to{opacity:1;transform:none}}
+
+/* صناديق الشرح */
+.explain{background:rgba(255,255,255,.04);border-inline-start:4px solid var(--blue);border-radius:14px;padding:16px 20px;margin-bottom:18px}
+.explain h4{font-size:.95rem;color:var(--blue);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.explain ul{padding-inline-start:20px;color:#dfe6f5}
+.explain li{margin-bottom:7px}
+
+/* خطوات الحل */
+.steps{counter-reset:st;margin:6px 0 18px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:11px 0;opacity:0;transform:translateX(-16px);transition:.6s}
+.step.in{opacity:1;transform:none}
+.step::before{counter-increment:st;content:counter(st);flex-shrink:0;width:34px;height:34px;border-radius:11px;
+  display:grid;place-items:center;font-family:'Orbitron';font-weight:700;font-size:.9rem;color:#1a1030;
+  background:linear-gradient(135deg,var(--gold),var(--orange));box-shadow:0 6px 14px rgba(255,159,67,.35)}
+.step p{color:#e6ecfa;font-size:.95rem;padding-top:4px}
+
+/* أمثلة مترجمة */
+.example{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--card-border);border-radius:14px;overflow:hidden;margin:8px 0 20px}
+.example .q,.example .a{padding:13px 18px;font-size:.93rem}
+.example .q{background:rgba(255,255,255,.045);direction:ltr;text-align:left;font-weight:600}
+.example .a{background:rgba(52,211,153,.08);direction:ltr;text-align:left;color:#c8ffe3}
+.example .q b{color:var(--cyan)} .example .a b{color:var(--green)}
+.example .tr{grid-column:1/-1;background:rgba(255,209,102,.07);color:var(--gold);padding:9px 18px;font-size:.86rem;border-top:1px solid var(--card-border)}
+.example .tr::before{content:"🌐 الترجمة: ";font-weight:800}
+
+/* تلميحات الملزمة */
+.hints{margin:4px 0 20px}
+.hint{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,159,67,.07);
+  border:1px solid rgba(255,159,67,.28);border-radius:14px;padding:12px 16px;margin-bottom:10px;transition:.3s}
+.hint:hover{background:rgba(255,159,67,.14);transform:translateX(-5px)}
+.hint .lamp{font-size:1.2rem;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.trigger{direction:ltr;font-family:'Orbitron','Cairo';font-size:.84rem;font-weight:600;background:rgba(255,107,107,.16);
+  color:#ffb3b3;border:1px solid rgba(255,107,107,.4);padding:5px 13px;border-radius:9px}
+.arrow{color:var(--gold);font-size:1.1rem;animation:nudge 1.2s infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+.ans-key{direction:ltr;font-family:'Orbitron','Cairo';font-size:.84rem;font-weight:600;background:rgba(52,211,153,.14);
+  color:#a7f3d0;border:1px solid rgba(52,211,153,.45);padding:5px 13px;border-radius:9px}
+.hint .note{color:var(--muted);font-size:.85rem;width:100%}
+
+/* خمط من سؤال */
+.khut{border-radius:16px;overflow:hidden;border:1px solid rgba(167,139,250,.4);margin:8px 0 20px;background:rgba(167,139,250,.06)}
+.khut-bar{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,rgba(167,139,250,.35),rgba(77,163,255,.25));
+  padding:9px 16px;font-weight:900;font-size:.9rem}
+.khut-bar .dots{display:flex;gap:5px;margin-inline-start:auto}
+.khut-bar .dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5)}
+.khut-body{padding:16px 18px;direction:ltr;text-align:left;font-size:.94rem}
+.khut-body .line{margin-bottom:8px}
+.khut-body .lbl{font-family:'Cairo';font-weight:800;font-size:.78rem;padding:2px 10px;border-radius:6px;margin-inline-end:8px}
+.lbl-q{background:rgba(77,163,255,.18);color:var(--blue)}
+.lbl-a{background:rgba(52,211,153,.16);color:var(--green)}
+.khut-body .hl{background:rgba(255,209,102,.22);border-bottom:2px solid var(--gold);color:var(--gold);
+  padding:1px 6px;border-radius:5px;font-weight:700;position:relative;cursor:help}
+.khut-body .hl::after{content:"🧩 خمط";position:absolute;top:-24px;right:0;font-size:.62rem;background:var(--gold);
+  color:#3b2b00;padding:1px 7px;border-radius:6px;font-weight:900;white-space:nowrap;opacity:0;transition:.3s;direction:rtl}
+.khut-body .hl:hover::after{opacity:1}
+.khut-note{padding:10px 18px;background:rgba(0,0,0,.22);color:var(--muted);font-size:.84rem;direction:rtl;text-align:right}
+.khut-note b{color:var(--violet)}
+
+/* القطع */
+.passage{border-radius:var(--radius);border:1px solid var(--card-border);background:var(--card);backdrop-filter:blur(14px);
+  margin-bottom:40px;overflow:hidden;transform-style:preserve-3d}
+.passage-top{padding:22px 26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--card-border)}
+.passage-top h3{font-family:'Cairo';font-size:1.25rem;font-weight:900}
+.pill{font-size:.74rem;font-weight:800;padding:4px 13px;border-radius:99px}
+.qa{border-bottom:1px solid rgba(255,255,255,.06)}
+.qa:last-child{border-bottom:none}
+.qa .qq{padding:14px 26px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:.25s}
+.qa .qq:hover{background:rgba(255,255,255,.04)}
+.qa .num{font-family:'Orbitron';font-size:.8rem;color:var(--muted);padding-top:4px;flex-shrink:0}
+.qa .qq .t{flex:1}
+.qa .qq .en{direction:ltr;text-align:left;font-weight:700;font-size:.95rem}
+.qa .qq .ar{color:var(--muted);font-size:.83rem}
+.qa .chev{color:var(--muted);transition:.35s;padding-top:4px}
+.qa.open .chev{transform:rotate(180deg)}
+.qa .aa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.7,.3,1)}
+.qa.open .aa{max-height:460px}
+.qa .aa-in{padding:6px 26px 18px 40px}
+.ansbox{direction:ltr;text-align:left;background:rgba(52,211,153,.09);border:1px solid rgba(52,211,153,.35);
+  border-radius:12px;padding:11px 16px;color:#c8ffe3;font-weight:600;font-size:.93rem;margin-bottom:8px}
+.ansbox::before{content:"✔ ";color:var(--green)}
+.khut-mini{background:rgba(167,139,250,.09);border:1px dashed rgba(167,139,250,.4);border-radius:11px;padding:9px 14px;
+  color:#ddd4ff;font-size:.85rem}
+.khut-mini b{color:var(--violet)}
+
+/* المفردات */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.vcard{border-radius:18px;border:1px solid var(--card-border);background:var(--card);padding:18px;transition:.35s;transform-style:preserve-3d}
+.vcard:hover{transform:translateY(-7px) rotateX(8deg);border-color:rgba(255,209,102,.5);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.vcard .en{direction:ltr;text-align:left;font-family:'Orbitron','Cairo';font-weight:700;color:var(--gold);font-size:.98rem}
+.vcard .ar{color:#fff;font-weight:700;margin-top:4px}
+.vocab-groups{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:30px}
+.vbtn{cursor:pointer;border:1px solid var(--card-border);background:rgba(255,255,255,.05);color:var(--muted);
+  font-family:'Tajawal';font-weight:800;font-size:.85rem;padding:9px 18px;border-radius:99px;transition:.25s}
+.vbtn.on,.vbtn:hover{color:#fff;background:linear-gradient(135deg,var(--pink),var(--violet));border-color:transparent;transform:translateY(-2px)}
+
+/* الاختبار */
+.quiz-box{max-width:780px;margin:auto;border-radius:var(--radius);border:1px solid var(--card-border);background:var(--card);
+  backdrop-filter:blur(14px);padding:30px}
+.quiz-progress{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:24px}
+.quiz-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--pink),var(--violet));transition:width .5s}
+.q-text{font-family:'Cairo';font-weight:800;font-size:1.15rem;margin-bottom:6px;direction:ltr;text-align:left}
+.q-hint{color:var(--muted);font-size:.84rem;margin-bottom:20px}
+.q-opts{display:grid;gap:12px}
+.opt{cursor:pointer;border:1px solid var(--card-border);background:rgba(255,255,255,.04);border-radius:14px;
+  padding:14px 18px;font-size:.98rem;font-weight:600;direction:ltr;text-align:left;transition:.25s;font-family:'Orbitron','Tajawal',sans-serif}
+.opt:hover{transform:translateY(-3px);border-color:var(--blue);background:rgba(77,163,255,.1)}
+.opt.correct{background:rgba(52,211,153,.18);border-color:var(--green);color:#baf7dd;animation:pulseOk .6s}
+.opt.wrong{background:rgba(255,107,107,.15);border-color:var(--red);color:#ffc4c4;animation:shake .45s}
+@keyframes pulseOk{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.q-exp{display:none;margin-top:18px;background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.3);
+  border-radius:12px;padding:12px 16px;font-size:.88rem;color:var(--gold)}
+.q-exp.show{display:block;animation:floatUp .5s}
+.next-btn{margin-top:20px;width:100%;border:none;cursor:pointer;font-family:'Tajawal';font-weight:900;font-size:1rem;
+  padding:14px;border-radius:14px;color:#fff;background:linear-gradient(135deg,var(--pink),var(--violet));
+  box-shadow:0 10px 26px rgba(255,93,143,.35);transition:.3s;opacity:.4;pointer-events:none}
+.next-btn.on{opacity:1;pointer-events:auto}
+.next-btn:hover{transform:translateY(-3px)}
+.result{text-align:center;padding:30px 10px;display:none}
+.result.show{display:block;animation:pop .7s cubic-bezier(.2,1.5,.4,1)}
+.score-circle{width:160px;height:160px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;
+  font-family:'Orbitron';font-size:2.3rem;font-weight:700;
+  background:conic-gradient(var(--green) calc(var(--p,0)*1%), rgba(255,255,255,.08) 0);position:relative}
+.score-circle::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--bg2)}
+.score-circle span{position:relative}
+.restart{margin-top:18px;border:1px solid var(--card-border);background:transparent;color:var(--txt);cursor:pointer;
+  font-family:'Tajawal';font-weight:800;padding:11px 28px;border-radius:99px;transition:.3s}
+.restart:hover{background:rgba(255,255,255,.08)}
+
+footer{text-align:center;color:var(--muted);padding:40px 20px 50px;font-size:.85rem;border-top:1px solid var(--card-border)}
+footer b{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+@media (max-width:640px){
+  .example{grid-template-columns:1fr}
+  .rule-num{display:none}
+  .nav-links a{padding:6px 10px;font-size:.78rem}
+  .qa .qq .ar{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-fx"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div class="grain"></div>
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand">
+      <div class="logo">📚</div>
+      <div>Unit 2 — الصف السادس الإعدادي<small>المراجعة المركزة • أستاذ علي الجبوري</small></div>
+    </div>
+    <div class="nav-links">
+      <a href="#grammar" class="on">القواعد</a>
+      <a href="#passages">القطع</a>
+      <a href="#vocab">المفردات</a>
+      <a href="#quiz">الاختبار</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div>
+    <div class="hero-badges">
+      <span class="badge">🛡️ Police &amp; Safety — الشرطة والسلامة</span>
+      <span class="badge">⭐ الوحدة الثانية</span>
+      <span class="badge">🎯 مراجعة نهائية وزارية</span>
+    </div>
+    <div class="hero-3d"><div class="book" title="Unit 2"></div></div>
+    <h1 class="title">الوحدة الثانية — شرح كامل وتفاعلي</h1>
+    <p class="subtitle">شرح القواعد بأسمائها العربية، طريقة الحل خطوة بخطوة، تلميحات الملزمة، «خمط من سؤال»، الترجمة، القطع، المفردات، واختبار تفاعلي — كل هذا بموقع واحد أنيق ومتحرك.</p>
+    <div class="hero-stats">
+      <div class="stat"><b>7</b><span>قواعد مشروحة</span></div>
+      <div class="stat"><b>4</b><span>قطع وأسئلتها</span></div>
+      <div class="stat"><b>40+</b><span>مفردة وترجمة</span></div>
+      <div class="stat"><b>12</b><span>سؤال اختبار</span></div>
+    </div>
+    <div class="scroll-hint">▼ انزل لتحت وابدأ المراجعة</div>
+  </div>
+</header>
+
+<!-- ==================== القواعد ==================== -->
+<section class="wrap" id="grammar">
+  <div class="sec-head reveal">
+    <span class="kicker" style="background:rgba(255,93,143,.14);color:var(--pink);border:1px solid rgba(255,93,143,.35)">01 — GRAMMAR</span>
+    <h2>القواعد — شرح وطريقة الحل</h2>
+    <p>كل قاعدة ببطاقة خاصة: الصيغة (الفورمولا) بألوان متحركة، الشرح بالعربي، خطوات الحل، تلميحات الملزمة، وإطار «خمط من سؤال».</p>
+  </div>
+
+  <!-- 1. الضرورة والالتزام -->
+  <article class="rule reveal" style="--ac:linear-gradient(90deg,#ff5d8f,#a78bfa)">
+    <div class="rule-top">
+      <div class="rule-ico">⚖️</div>
+      <div><h3>الضرورة والالتزام</h3><div class="en">Obligation &amp; Necessity</div></div>
+      <div class="rule-num">01</div>
+    </div>
+    <div class="rule-body">
+      <div class="formula">
+        <span class="chip c1">S<small>الفاعل</small></span><span class="plus">+</span>
+        <span class="chip c2">must / have to / need to<small>يجب</small></span><span class="plus">+</span>
+        <span class="chip c3">V1<small>فعل مجرد</small></span><span class="plus">+</span>
+        <span class="chip c4">Comp<small>التكملة</small></span>
+      </div>
+      <div class="explain">
+        <h4>📖 شرح القاعدة</h4>
+        <ul>
+          <li><b>MUST</b> = <b>التزام قوي</b> — شيء مطلوب وإذا ما سوّيته تحصل عقوبة، وإذا سوّيت شيًا ممنوعًا تحصل عقوبة. تعمل مع <b>المفرد والجمع</b>، وبعدها الفعل <b>مجرد</b>.</li>
+          <li><b>HAVE TO</b> = <b>ضرورة</b> — شيء ضروري سوّيته بس ما اكو عقوبة بنفس القوة (درجة أقل من الالتزام). مع المفرد تصير <b>has to</b>. عائلة have/has/had/having = فعل مركب.</li>
+          <li><b>NEED TO</b> = <b>ضرورة</b> — نفس معنى have to بالضبط. مع المفرد تصير <b>needs to</b>.</li>
+          <li><b>MUSTN'T</b> = <b>منع تام</b> — مهم أنك <b>ما</b> تسوي الشي (ممنوع).</li>
+          <li><b>NEEDN'T / DON'T HAVE TO / DOESN'T NEED TO</b> = <b>غير ضروري</b> — مو لازم تسويه، اختياري.</li>
+        </ul>
+      </div>
+      <div class="steps">
+        <div class="step"><p>حدد معنى الجملة: <b>إلزام؟</b> ← must / have to / need to. <b>منع؟</b> ← mustn't. <b>غير ضروري؟</b> ← needn't / don't have to.</p></div>
+        <div class="step"><p>شوف الفاعل: مع <b>He/She/It (مفرد)</b> تصير have to ← <b>has to</b> و need to ← <b>needs to</b> والنفي <b>doesn't</b> have to.</p></div>
+        <div class="step"><p>الفعل الرئيسي بعد الجميع يبقى <b>مجرد (V1)</b> بدون أي إضافة s أو ed أو ing.</p></div>
+      </div>
+      <div class="hints">
+        <div class="hint"><span class="lamp">💡</span><span class="trigger">It's necessary for X...</span><span class="arrow">←</span><span class="ans-key">X must / has to / needs to</span><span class="note">إذا لقيت (It's necessary) بالسؤال ← اكتب has to / needs to مع الفاعل.</span></div>
+        <div class="hint"><span class="lamp">💡</span><span class="trigger">It's not necessary for X...</span><span class="arrow">←</span><span class="ans-key">X don't/doesn't have to — needn't</span><span class="note">إذا لقيت (It's not necessary) بالسؤال ← النفي يكتب don't / doesn't have to.</span></div>
+        <div class="hint"><span class="lamp">💡</span><span class="trigger">You must remember to...</span><span class="arrow">←</span><span class="ans-key">You mustn't forget to...</span><span class="note">تذكر ↔ تنسى: remember ↔ forget — نفس المعنى بالنفي المعاكس.</span></div>
+      </div>
+      <div class="khut">
+        <div class="khut-bar">🧩 خمط من سؤال — داخلي وواضح<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="khut-body">
+          <div class="line"><span class="lbl lbl-q">السؤال</span> It's not necessary for you to <span class="hl">pick me up</span>. (not have)</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> You don't have to <span class="hl">pick me up</span>.</div>
+        </div>
+        <div class="khut-note">لاحظ: كلمة <b>pick me up</b> مخمطة من السؤال نفسه وكتبناها بالجواب — هذي طريقة <b>الخمط من سؤال</b>: تكتب نصف السؤال أو جملة كاملة من السؤال داخل الجواب.</div>
+      </div>
+      <div class="example"><div class="q"><b>Q:</b> We need to check these radar speed guns once a month. (must)</div><div class="a"><b>A:</b> These radar speed guns <b>must be</b> checked once a month.</div><div class="tr">يجب فحص أجهزة الرادار هذه مرة بالشهر.</div></div>
+      <div class="example"><div class="q"><b>Q:</b> Drivers mustn't go over the speed limit.</div><div class="tr">يمنع على السائقين تجاوز الحد الأقصى للسرعة.</div></div>
+      <div class="example"><div class="q"><b>Q:</b> Detectives in many countries needn't wear a uniform.</div><div class="tr">المحققون في دول كثيرة لا يحتاجون لارتداء الزي الرسمي.</div></div>
+    </div>
+  </article>
+
+  <!-- 2. الطلب المؤدب -->
+  <article class="rule reveal" style="--ac:linear-gradient(90deg,#4da3ff,#22d3ee)">
+    <div class="rule-top">
+      <div class="rule-ico" style="background:linear-gradient(135deg,#4da3ff,#22d3ee)">🙋</div>
+      <div><h3>الطلب المؤدب</h3><div class="en">Polite Request</div></div>
+      <div class="rule-num">02</div>
+    </div>
+    <div class="rule-body">
+      <div class="formula">
+        <span class="chip c1">May I / Could I / Can I<small>مع أفعال: borrow, use, ask, have, see, speak</small></span><span class="plus">+</span>
+        <span class="chip c3">V1 + Comp<small>فعل مجرد + تكملة</small></span><span class="plus">+</span>
+        <span class="chip c5">please ?</span>
+      </div>
+      <div class="formula">
+        <span class="chip c2">Would you / Could you / Can you<small>مع أفعال: show, give, tell, empty, get, put, drive, open, follow, take</small></span><span class="plus">+</span>
+        <span class="chip c3">V1 + Comp</span><span class="plus">+</span>
+        <span class="chip c5">please ?</span>
+      </div>
+      <div class="explain">
+        <h4>📖 شرح القاعدة</h4>
+        <ul>
+          <li>طريقتان للطلب المؤدب، والاختيار يعتمد على <b>فعل الجملة نفسها</b>.</li>
+          <li>إذا الفعل من مجموعة <b>(borrow, use, ask, have, see, speak)</b> ← نختار ضمير الفاعل <b>I</b>: May I / Could I / Can I.</li>
+          <li>إذا الفعل من باقي الأفعال مثل <b>(show, give, tell, empty, get, put, drive, open, follow, take)</b> ← نختار ضمير <b>you</b>: Would you / Could you / Can you.</li>
+          <li>⭐ <b>الأفعال تبقى مجردة بدون أي إضافة</b> — وهذي أهم نقطة بالحل.</li>
+        </ul>
+      </div>
+      <div class="steps">
+        <div class="step"><p>اكشف فعل الجملة — السؤال الوزاري عادة يكتب (make polite request).</p></div>
+        <div class="step"><p>إذا الفعل من مجموعة (I) استخدم May I / Could I / Can I — غير هيك استخدم Would you / Could you / Can you.</p></div>
+        <div class="step"><p>خلّي الفعل <b>مجرد</b> + التكملة <b>كما هي من السؤال</b> + <b>please?</b> بالنهاية.</p></div>
+      </div>
+      <div class="hints">
+        <div class="hint"><span class="lamp">💡</span><span class="trigger">empty / show / give / take / open</span><span class="arrow">←</span><span class="ans-key">Would you / Could you / Can you</span></div>
+        <div class="hint"><span class="lamp">💡</span><span class="trigger">see / use / borrow / speak / have</span><span class="arrow">←</span><span class="ans-key">May I / Could I / Can I</span><span class="note">احفظ المجموعتين — تجي بالوزاري حرفيًا بنفس الأفعال.</span></div>
+      </div>
+      <div class="khut">
+        <div class="khut-bar">🧩 خمط من سؤال<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="khut-body">
+          <div class="line"><span class="lbl lbl-q">السؤال</span> Empty <span class="hl">your pockets</span>. (make polite request)</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> Would you / Could you / Can you <span class="hl">empty your pockets</span>, please?</div>
+        </div>
+        <div class="khut-note">لوجود الفعل <b>empty</b> استخدمنا ضمير <b>you</b> — وجملة <b>empty your pockets</b> مخمطة من السؤال.</div>
+      </div>
+      <div class="example"><div class="q"><b>Q:</b> See your tickets. (polite request)</div><div class="a"><b>A:</b> May I / Could I / Can I <b>see your tickets</b>, please?</div><div class="tr">أيمكنني أن أرى تذاكركم من فضلكم؟ (لوجود see استخدمنا I)</div></div>
+    </div>
+  </article>
+
+  <!-- 3. العرض -->
+  <article class="rule reveal" style="--ac:linear-gradient(90deg,#a78bfa,#ff5d8f)">
+    <div class="rule-top">
+      <div class="rule-ico" style="background:linear-gradient(135deg,#a78bfa,#ff5d8f)">🤝</div>
+      <div><h3>العرض</h3><div class="en">Offer</div></div>
+      <div class="rule-num">03</div>
+    </div>
+    <div class="rule-body">
+      <div class="formula">
+        <span class="chip c1">Would you like + الاسم المعروض؟<small>مثال: a cup of coffee?</small></span>
+      </div>
+      <div class="formula">
+        <span class="chip c2">Would you like to</span><span class="plus">+</span>
+        <span class="chip c3">V1</span><span class="plus">+</span>
+        <span class="chip c4">Comp</span>
+      </div>
+      <div class="formula">
+        <span class="chip c5">Shall I</span><span class="plus">/</span><span class="chip c6">I (will)</span><span class="plus">+</span>
+        <span class="chip c3">V1</span><span class="plus">+</span>
+        <span class="chip c4">Comp</span>
+      </div>
+      <div class="explain">
+        <h4>📖 شرح القاعدة</h4>
+        <ul>
+          <li>العرض = إشي نعرضه على غيرنا (مشروب، مساعدة، خدمة...).</li>
+          <li>إذا <b>الاسم المعروض</b> موجود (مسبوق بـ a/an) ← <b>Would you like + الاسم؟</b></li>
+          <li>إذا <b>فعل</b> ← Would you like <b>to</b> + فعل مجرد، أو Shall I / I will + فعل مجرد.</li>
+          <li>🔑 مفاتيح السؤال الوزاري: تظهر كلمة <b>(make offer)</b> أو الفعل <b>help</b> أو عبارة <b>(If you like / If you want)</b>.</li>
+        </ul>
+      </div>
+      <div class="khut">
+        <div class="khut-bar">🧩 خمط من سؤال<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="khut-body">
+          <div class="line"><span class="lbl lbl-q">السؤال</span> <span class="hl">A cup of coffee</span>. (make offer)</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> Would you like <span class="hl">a cup of coffee</span>?</div>
+        </div>
+        <div class="khut-note">الاسم المعروض <b>a cup of coffee</b> مخمط كامل من السؤال.</div>
+      </div>
+      <div class="example"><div class="q"><b>Q:</b> Offer to type the letter for your friend.</div><div class="a"><b>A:</b> Shall I <b>type the letter</b> for you?</div><div class="tr">أعرض مساعدتك بطباعة الرسالة من أجلك؟</div></div>
+    </div>
+  </article>
+
+  <!-- 4. الاقتراح -->
+  <article class="rule reveal" style="--ac:linear-gradient(90deg,#34d399,#22d3ee)">
+    <div class="rule-top">
+      <div class="rule-ico" style="background:linear-gradient(135deg,#34d399,#22d3ee)">💡</div>
+      <div><h3>الاقتراح</h3><div class="en">Suggestion</div></div>
+      <div class="rule-num">04</div>
+    </div>
+    <div class="rule-body">
+      <div class="formula">
+        <span class="chip c4">Let's</span><span class="plus">/</span><span class="chip c2">Shall we</span><span class="plus">/</span><span class="chip c6">We could</span>
+        <span class="plus">+</span><span class="chip c3">V1<small>فعل مجرد</small></span><span class="plus">+</span><span class="chip c1">التكملة</span>
+      </div>
+      <div class="explain">
+        <h4>📖 شرح القاعدة</h4>
+        <ul>
+          <li>ثلاث صيغ للاقتراح، والكل بعدها <b>فعل مجرد</b>: <b>Let's</b> + V1 / <b>Shall we</b> + V1 / <b>We could</b> + V1.</li>
+          <li>🔑 مفتاح السؤال: يظهر <b>(Make suggestion)</b> أو <b>(suggest)</b>.</li>
+          <li>الاقتراح دائمًا بالضمير <b>we</b> — هذا يميزه عن العرض (I / you).</li>
+        </ul>
+      </div>
+      <div class="khut">
+        <div class="khut-bar">🧩 خمط من سؤال<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="khut-body">
+          <div class="line"><span class="lbl lbl-q">السؤال</span> <span class="hl">get some magazines before boarding</span>. (Make suggestion)</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> Shall we <span class="hl">get some magazines before boarding</span>?</div>
+        </div>
+        <div class="khut-note">الجملة كاملة مخمطة من السؤال — بس ضفنا <b>Shall we</b> وحولنا النهاية إلى علامة استفهام.</div>
+      </div>
+      <div class="example"><div class="q"><b>Q:</b> get some drinks too. (Make suggestion)</div><div class="a"><b>A:</b> Let's <b>get some drinks</b> too.</div><div class="tr">دعنا نجلب بعض المشروبات أيضًا.</div></div>
+    </div>
+  </article>
+
+  <!-- 5. النصيحة -->
+  <article class="rule reveal" style="--ac:linear-gradient(90deg,#ffd166,#ff9f43)">
+    <div class="rule-top">
+      <div class="rule-ico" style="background:linear-gradient(135deg,#ffd166,#ff9f43)">🧭</div>
+      <div><h3>النصيحة</h3><div class="en">Advice</div></div>
+      <div class="rule-num">05</div>
+    </div>
+    <div class="rule-body">
+      <div class="formula">
+        <span class="chip c1">S<small>الفاعل</small></span><span class="plus">+</span>
+        <span class="chip c5">should / shouldn't<small>نصيحة إيجاب / نفي</small></span><span class="plus">+</span>
+        <span class="chip c3">V1<small>فعل مجرد</small></span><span class="plus">+</span>
+        <span class="chip c4">Comp<small>التكملة</small></span>
+      </div>
+      <div class="formula">
+        <span class="chip c2">Should</span><span class="plus">+</span><span class="chip c1">S</span><span class="plus">+</span><span class="chip c3">V1</span><span class="plus">+</span><span class="chip c4">Comp ?<small>صيغة الاستفهام</small></span>
+      </div>
+      <div class="explain">
+        <h4>📖 شرح القاعدة</h4>
+        <ul>
+          <li>النصيحة تستخدم الفعل المساعد <b>should</b> (للنصيحة بالفعل) و <b>shouldn't</b> (للنصيحة بعدم الفعل)، وبعدها الفعل الرئيسي <b>مجرد</b>.</li>
+          <li>🔑 مفتاح السؤال: <b>(Give an advice)</b> ← إيجاب ← should. إذا اكو بالجملة فعل <b>ask</b> (معناه اسأل) ← الحل بطريقة <b>الاستفهام</b> ← Should I ...?</li>
+          <li>Should تعمل مع <b>كل الضمائر</b> بدون تغيير، والنفي بإضافة n't مباشرة.</li>
+        </ul>
+      </div>
+      <div class="hints">
+        <div class="hint"><span class="lamp">💡</span><span class="trigger">Give an advice</span><span class="arrow">←</span><span class="ans-key">S + should + V1</span></div>
+        <div class="hint"><span class="lamp">💡</span><span class="trigger">ask (اسأل) بالجملة</span><span class="arrow">←</span><span class="ans-key">Should I + V1 ?</span><span class="note">لأن ask معناها «اسأل» ← صيغة سؤال: Should I buy...?</span></div>
+      </div>
+      <div class="khut">
+        <div class="khut-bar">🧩 خمط من سؤال<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="khut-body">
+          <div class="line"><span class="lbl lbl-q">السؤال</span> Keep <span class="hl">your passport in a safe place</span>. (Give an advice)</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> You should keep <span class="hl">your passport in a safe place</span>.</div>
+        </div>
+        <div class="khut-note">التكملة <b>your passport in a safe place</b> مخمطة كاملة من السؤال — بس ضفنا <b>You should keep</b>.</div>
+      </div>
+      <div class="example"><div class="q"><b>Q:</b> Ask your teacher's advice to buy the red bicycle or the blue one.</div><div class="a"><b>A:</b> <b>Should I buy</b> the red bicycle or the blue one?</div><div class="tr">هل يجب أن أشتري الدراجة الحمراء أم الزرقاء؟</div></div>
+    </div>
+  </article>
+
+  <!-- 6. التوقع -->
+  <article class="rule reveal" style="--ac:linear-gradient(90deg,#22d3ee,#4da3ff)">
+    <div class="rule-top">
+      <div class="rule-ico" style="background:linear-gradient(135deg,#22d3ee,#4da3ff)">🔮</div>
+      <div><h3>التوقع</h3><div class="en">Expectation</div></div>
+      <div class="rule-num">06</div>
+    </div>
+    <div class="rule-body">
+      <div class="formula">
+        <span class="chip c1">I think + S<small>أظن</small></span><span class="plus">+</span>
+        <span class="chip c5">should<small>بدل will</small></span><span class="plus">+</span>
+        <span class="chip c3">V1</span>
+      </div>
+      <div class="formula">
+        <span class="chip c1">I don't think + S<small>لا أظن</small></span><span class="plus">+</span>
+        <span class="chip c2">shouldn't<small>بدل will</small></span><span class="plus">+</span>
+        <span class="chip c3">V1</span>
+      </div>
+      <div class="explain">
+        <h4>📖 شرح القاعدة</h4>
+        <ul>
+          <li>القاعدة: <b>احذف I think وأضف بدالها should</b> — أو <b>احذف I don't think وأضف بدالها shouldn't</b>.</li>
+          <li>التوقع يجي غالبًا بصيغة مستقبل (will)، ونحوله إلى <b>should / shouldn't</b> بنفس المعنى.</li>
+        </ul>
+      </div>
+      <div class="steps">
+        <div class="step"><p>ضع الجملة الأولى <b>كما هي</b> بدون تغيير.</p></div>
+        <div class="step"><p>ضع <b>ضمير الفاعل</b> بعد I think / I don't think كما هو ببداية الحل.</p></div>
+        <div class="step"><p>استبدل <b>I think ← should</b>.</p></div>
+        <div class="step"><p>استبدل <b>I don't think ← shouldn't</b>.</p></div>
+        <div class="step"><p>احذف الفعل المساعد <b>will</b>، وإذا اكو is / are / am قلّبها إلى <b>be</b>.</p></div>
+        <div class="step"><p>الفعل الرئيسي يبقى <b>مجرد</b>.</p></div>
+      </div>
+      <div class="khut">
+        <div class="khut-bar">🧩 خمط من سؤال<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="khut-body">
+          <div class="line"><span class="lbl lbl-q">السؤال</span> I've studied hard for the test, so I think <span class="hl">I'll pass</span>.</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> I've studied hard for the test, so <span class="hl">I</span> should pass.</div>
+        </div>
+        <div class="khut-note">خذنا الجملة كما هي + الضمير <b>I</b> من السؤال، واستبدلنا <b>I think I'll</b> بـ <b>should</b>.</div>
+      </div>
+      <div class="example"><div class="q"><b>Q:</b> You like exercising, so I don't think you'll have trouble getting fit.</div><div class="a"><b>A:</b> You like exercising, so <b>you shouldn't have</b> trouble getting fit.</div><div class="tr">أنت تحب الرياضة، لذلك لا يُتوقع أن تواجه مشكلة باللياقة.</div></div>
+      <div class="example"><div class="q"><b>Q:</b> This is a new computer, so I think it is faster than the other one.</div><div class="a"><b>A:</b> This is a new computer, so <b>it should be</b> faster than the other one.</div><div class="tr">لاحظ: is ← be بعد should.</div></div>
+    </div>
+  </article>
+
+  <!-- 7. الأفعال السببية -->
+  <article class="rule reveal" style="--ac:linear-gradient(90deg,#ff9f43,#ff5d8f)">
+    <div class="rule-top">
+      <div class="rule-ico" style="background:linear-gradient(135deg,#ff9f43,#ff5d8f)">⚙️</div>
+      <div><h3>الأفعال السببية — المبني للمجهول غير الرسمي</h3><div class="en">Causative Verbs — have / get / make</div></div>
+      <div class="rule-num">07</div>
+    </div>
+    <div class="rule-body">
+      <div class="formula">
+        <span class="chip c1">S<small>الفاعل</small></span><span class="plus">+</span>
+        <span class="chip c2">had / has / is having / will have<small>حسب الزمن</small></span><span class="plus">+</span>
+        <span class="chip c3">المفعول به</span><span class="plus">+</span>
+        <span class="chip c4">V3<small>التصريف الثالث</small></span>
+      </div>
+      <div class="formula">
+        <span class="chip c5">made / makes / is making / will make</span><span class="plus">+</span>
+        <span class="chip c3">المفعول به</span><span class="plus">+</span>
+        <span class="chip c6">V1<small>فعل مجرد مع make</small></span>
+      </div>
+      <div class="explain">
+        <h4>📖 شرح القاعدة — صيغة السؤال الوزاري: Use the correct form of (have / get / make)</h4>
+        <ul>
+          <li>الفاعل موجود، واللي سوى الفعل <b>مجهول</b> (someone / somebody).</li>
+          <li><b>الحالة 1 — الماضي (asked to):</b> نحذف asked somebody to ← <b>had + المفعول + V3</b>.</li>
+          <li><b>الحالة 2 — المضارع البسيط (asks to):</b> نحذف asks somebody to ← <b>has + المفعول + V3</b>.</li>
+          <li><b>الحالة 3 — المضارع المستمر (is asking):</b> نحذف asking someone to ← <b>is having + المفعول + V3</b>.</li>
+          <li><b>الحالة 4 — المستقبل (will ask):</b> نحذف will ask somebody to ← <b>will have + المفعول + V3</b>.</li>
+          <li>⭐ إذا بالسؤال <b>Somebody/Someone + فعل + مفعول</b>: احذف somebody واشتق الفاعل من صفة التملك (their ← They، her ← She) ← They <b>had their television stolen</b>.</li>
+        </ul>
+      </div>
+      <div class="explain" style="border-color:var(--gold)">
+        <h4 style="color:var(--gold)">🛠️ استخدام MAKE — إذا اكو Because / Because of</h4>
+        <ul>
+          <li>خذ <b>الاسم الموجود بعد because / because of</b> وضعه ببداية الجملة (يصير فاعل).</li>
+          <li>احذف من because إلى النهاية وضع الفعل <b>made / makes / is making / will make</b> حسب الزمن.</li>
+          <li>إذا فاعل الجملة ضمير يتحول إلى <b>ضمير مفعول به</b> (I ← me، we ← us).</li>
+          <li>بعد make الفعل يبقى <b>مجرد V1</b>: The wind made the leaves <b>fall</b>.</li>
+          <li>⭐ إذا بالجملة <b>(tell + مفعول + to + فعل)</b>: احذف (tell...to) وضع made/makes/making + المفعول + الفعل مجرد.</li>
+        </ul>
+      </div>
+      <div class="hints">
+        <div class="hint"><span class="lamp">💡</span><span class="trigger">asked somebody to + V1</span><span class="arrow">←</span><span class="ans-key">had + مفعول + V3</span><span class="note">ماضي ← had</span></div>
+        <div class="hint"><span class="lamp">💡</span><span class="trigger">asks somebody to + V1</span><span class="arrow">←</span><span class="ans-key">has + مفعول + V3</span><span class="note">مضارع ← has</span></div>
+        <div class="hint"><span class="lamp">💡</span><span class="trigger">is asking someone to + V1</span><span class="arrow">←</span><span class="ans-key">is having + مفعول + V3</span><span class="note">مستمر ← is having</span></div>
+        <div class="hint"><span class="lamp">💡</span><span class="trigger">will ask somebody to + V1</span><span class="arrow">←</span><span class="ans-key">will have + مفعول + V3</span><span class="note">مستقبل ← will have</span></div>
+        <div class="hint"><span class="lamp">💡</span><span class="trigger">because / because of</span><span class="arrow">←</span><span class="ans-key">make بالزمن المناسب + V1 مجرد</span><span class="note">الاسم اللي بعد because يصير فاعل الجملة</span></div>
+        <div class="hint"><span class="lamp">💡</span><span class="trigger">told / tell / telling + مفعول + to + V1</span><span class="arrow">←</span><span class="ans-key">make + مفعول + V1 مجرد</span><span class="note">احذف to دائمًا مع make</span></div>
+      </div>
+      <div class="khut">
+        <div class="khut-bar">🧩 خمط من سؤال<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="khut-body">
+          <div class="line"><span class="lbl lbl-q">السؤال</span> Somebody stole <span class="hl">their television</span>. (have)</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> They had <span class="hl">their television</span> stolen.</div>
+        </div>
+        <div class="khut-note">بعد حذف <b>somebody</b> ما يوجد فاعل — نشتقه من صفة التملك <b>their</b> ← They، والمفعول <b>their television</b> مخمط من السؤال.</div>
+      </div>
+      <div class="example"><div class="q"><b>Q:</b> The leaves fell because of the wind. (make)</div><div class="a"><b>A:</b> The wind <b>made the leaves fall</b>.</div><div class="tr">الريح جعلت الأوراق تسقط.</div></div>
+      <div class="example"><div class="q"><b>Q:</b> My mother told me to turn down the music. (make)</div><div class="a"><b>A:</b> My mother <b>made me turn down</b> the music.</div><div class="tr">أمي أجبرتني أن أخفض الموسيقى.</div></div>
+      <div class="example"><div class="q"><b>Q:</b> He is asking someone to cut his hair. (have)</div><div class="a"><b>A:</b> He <b>is having his hair cut</b>.</div><div class="tr">هو يقوم بقص شعره (عند الحلاق).</div></div>
+      <div class="example"><div class="q"><b>Q:</b> Someone will build her room. (have)</div><div class="a"><b>A:</b> She <b>will have her room built</b>.</div><div class="tr">ستطلب بناء غرفتها.</div></div>
+      <div class="example"><div class="q"><b>Q:</b> A photographer took a picture of the witness. (get)</div><div class="a"><b>A:</b> The witness <b>had / got his picture taken</b>.</div><div class="tr">الشاهد قام بتصوير صورته عند المصور.</div></div>
+    </div>
+  </article>
+</section>
+
+<!-- ==================== القطع ==================== -->
+<section class="wrap" id="passages">
+  <div class="sec-head reveal">
+    <span class="kicker" style="background:rgba(77,163,255,.14);color:var(--blue);border:1px solid rgba(77,163,255,.35)">02 — READING &amp; PASSAGES</span>
+    <h2>القطع — أسئلة وأجوبة + تلميحات الملتزمة</h2>
+    <p>كل قطعة ببطاقتها الخاصة: سؤال وجواب مفصول بضغطة، مع <b style="color:var(--violet)">تلميح الملتزمة</b> (إذا لقيت هاي الكلمة بالسؤال ... تكتب هاي الجواب) وإطار <b style="color:var(--gold)">خمط من سؤال</b> واضح.</p>
+  </div>
+
+  <!-- ===== القطعة 1 ===== -->
+  <article class="passage reveal">
+    <div class="passage-top">
+      <span class="pill" style="background:rgba(77,163,255,.15);color:var(--blue);border:1px solid rgba(77,163,255,.4)">قطعة 1</span>
+      <h3>🚔 عمل الشرطة — Police Officers <small style="color:var(--muted);font-weight:400">(كتاب النشاط ص 30)</small></h3>
+    </div>
+
+    <div class="aa-in" style="padding-top:18px">
+      <div class="khut">
+        <div class="khut-bar">🧩 خمط من سؤال — أكمل الجُمل (Exercise B)<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="khut-body">
+          <div class="line"><span class="lbl lbl-q">1</span> Police officers can also <span class="hl">______ traffic</span> so that drivers stay safe.</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">direct</span> — يوجّه</div>
+          <div class="line"><span class="lbl lbl-q">2</span> Police officers use ______ to make sure people are <span class="hl">not driving too fast</span>.</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">radar speed guns</span> — رادارات السرعة</div>
+          <div class="line"><span class="lbl lbl-q">3</span> In a crime scene, they try to find ______ like <span class="hl">fingerprints and footprints</span>.</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">evidence</span> — دليل</div>
+          <div class="line"><span class="lbl lbl-q">4</span> They also ______ <span class="hl">witnesses</span> who might have some important information.</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">interview</span> — يستجوب</div>
+          <div class="line"><span class="lbl lbl-q">5</span> Police officers not only <span class="hl">solve</span> crimes but also ______ them.</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">prevent</span> — يمنعون</div>
+          <div class="line"><span class="lbl lbl-q">6</span> For example, they watch <span class="hl">crowded places</span> where ______ might act.</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">pickpockets</span> — نشالون</div>
+        </div>
+        <div class="khut-note">لاحظ: كل جواب ماخوذ من الكلمات المفتاحية بالسؤال نفسه — <b>not driving too fast</b> ← رادار، <b>fingerprints and footprints</b> ← evidence، <b>crowded places</b> ← pickpockets.</div>
+      </div>
+    </div>
+
+    <div class="qa"><div class="qq"><span class="num">Q1</span><div class="t"><div class="en">Where do police officers go when a crime has been committed?</div><div class="ar">إلى أين يذهب ضابط الشرطة عند ارتكاب جريمة؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">They go to the crime scene.</div><div class="tr" style="margin-bottom:8px">يذهبون إلى مسرح الجريمة.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>when a crime</b> بالسؤال — الجواب: <b>the crime scene</b> (مكان حدوث الجريمة).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q2</span><div class="t"><div class="en">Who helps police officers identify fingerprints?</div><div class="ar">من يساعد ضباط الشرطة على التعرف على البصمات؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">Fingerprint experts help police officers identify fingerprints.</div><div class="tr" style="margin-bottom:8px">خبراء البصمات يساعدون ضباط الشرطة في تحديد البصمات.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>helps police</b> — الجواب: <b>Fingerprint experts</b> (خبراء البصمة).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q3</span><div class="t"><div class="en">Where do pickpockets often commit crimes?</div><div class="ar">أين غالباً ما يرتكب النشالون الجرائم؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">They often commit crimes in crowded areas.</div><div class="tr" style="margin-bottom:8px">غالباً ما يرتكبون الجرائم في المناطق المزدحمة.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>pickpockets</b> — الجواب: <b>crowded areas</b> (المناطق المزدحمة).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q4</span><div class="t"><div class="en">What can witnesses tell the police?</div><div class="ar">ماذا يمكن أن يخبر الشهود الشرطة؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">They can tell the police what a criminal looks like or what time a crime happened.</div><div class="tr" style="margin-bottom:8px">بإمكانهم إخبار الشرطة كيف يبدو المجرم أو متى حدثت الجريمة.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>witnesses</b> — الجواب: <b>what a criminal looks like / what time</b> (شكل المجرم ووقت الجريمة).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q5</span><div class="t"><div class="en">What can you ask a police officer for?</div><div class="ar">ما الذي يمكنك أن تطلبه من ضابط الشرطة؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">You can ask a police officer for directions.</div><div class="tr" style="margin-bottom:8px">يمكنك سؤال الشرطي عن الاتجاهات (الطريق).</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>ask a police officer for</b> — الجواب: <b>directions</b> (الاتجاهات).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q6</span><div class="t"><div class="en">When is being a police officer dangerous?</div><div class="ar">متى يكون عمل الشرطي خطراً؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">It can be dangerous when you have to arrest somebody or stop a fight.</div><div class="tr" style="margin-bottom:8px">قد يكون خطراً عندما يتعين عليه أن يعتقل المجرمين أو أن يوقف شجاراً.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>dangerous</b> — الجواب: <b>arrest somebody or stop a fight</b> (الاعتقال أو وقف شجار).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q7</span><div class="t"><div class="en">When is the police station open?</div><div class="ar">متى يكون مركز الشرطة مفتوحاً؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">It is open all the time.</div><div class="tr" style="margin-bottom:8px">إنه مفتوح طوال الوقت.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>police station open</b> — الجواب: <b>all the time</b> (طوال الوقت).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q8</span><div class="t"><div class="en">Why does the police officer like his job? (two reasons)</div><div class="ar">لماذا يحب ضابط الشرطة عمله؟ (سببَان)</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">He likes solving crimes. — He likes the feeling that he's helping people. — He likes making his city a better place.</div><div class="tr" style="margin-bottom:8px">يحب حل الجرائم، ويحب شعوره بأنه يساعد الناس، ويحب جعل مدينته مكاناً أفضل وآمن.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>like his job</b> — الجواب: <b>solving crimes + helping people + a better place</b> (3 أسباب تحفظ).</div></div></div></div>
+  </article>
+
+  <!-- ===== القطعة 2 ===== -->
+  <article class="passage reveal">
+    <div class="passage-top">
+      <span class="pill" style="background:rgba(255,209,102,.15);color:var(--gold);border:1px solid rgba(255,209,102,.4)">قطعة 2</span>
+      <h3>🚨 السرقة — The Robbery <small style="color:var(--muted);font-weight:400">(كتاب النشاط ص 38)</small></h3>
+    </div>
+
+    <div class="qa"><div class="qq"><span class="num">Q1</span><div class="t"><div class="en">Who called the police?</div><div class="ar">من الذي اتصل بالشرطة؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">Mr Smith</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>who called</b> — الجواب: <b>Mr Smith</b>.</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q2</span><div class="t"><div class="en">What woke Mr Smith up?</div><div class="ar">ما الذي أيقظ السيد سميث؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">A loud noise</div><div class="tr" style="margin-bottom:8px">الصوت العالي.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>woke</b> — الجواب: <b>a loud noise</b> (صوت عالٍ).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q3</span><div class="t"><div class="en">Who thinks they saw the robber?</div><div class="ar">من يعتقد أنه رأى اللص؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">A witness</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>the robber</b> (رأى اللص) — الجواب: <b>witness</b> (الشاهد).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q4</span><div class="t"><div class="en">How many robberies had there been before this one?</div><div class="ar">كم عملية سرقة حدثت قبل هذه؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">Four</div><div class="tr" style="margin-bottom:8px">أربع سرقات.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>How many</b> — الجواب: <b>four</b> (رقم — احفظه).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q5</span><div class="t"><div class="en">How does Sue feel now?</div><div class="ar">كيف تشعر سو الآن؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">Angry</div><div class="tr" style="margin-bottom:8px">غاضبة.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>Sue feel</b> — الجواب: <b>angry</b> (شعور).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q6</span><div class="t"><div class="en">In what subject will Sue have to rewrite a report?</div><div class="ar">في أي مادة ستعيد سو كتابة التقرير؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">Science</div><div class="tr" style="margin-bottom:8px">العلوم.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>rewrite a report</b> — الجواب: <b>Science</b> (مادة دراسية).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q7</span><div class="t"><div class="en">Why are the police reminding homeowners to lock their doors and windows?</div><div class="ar">لماذا تذكّر الشرطة أصحاب المنازل بإغلاق الأبواب والنوافذ؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">Because this was the fifth robbery of the year.</div><div class="tr" style="margin-bottom:8px">لأنها كانت خامس عملية سرقة خلال السنة.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>reminding homeowners</b> — الجواب: <b>the fifth robbery</b> (خامس سرقة بالسنة).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q8</span><div class="t"><div class="en">Why is Sue happy that the robber left before her father went downstairs?</div><div class="ar">لماذا كانت سو سعيدة أن اللص غادر قبل أن ينزل والدها؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">Because he didn't get hurt.</div><div class="tr" style="margin-bottom:8px">لأنه لم يُصَب بأذى.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>Sue happy</b> — الجواب: <b>didn't get hurt</b> (لم يتأذى).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q9</span><div class="t"><div class="en">Why is Sue upset that her father's computer was stolen?</div><div class="ar">لماذا كانت سو منزعجة من سرقة حاسوب والدها؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">Because her Science report was on the hard disk.</div><div class="tr" style="margin-bottom:8px">لأن تقرير مادة العلوم كان محفوظاً على القرص الصلب.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>Sue upset</b> — الجواب: <b>Science report on the hard disk</b>.</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q10</span><div class="t"><div class="en">What else did the robber steal?</div><div class="ar">ما الأشياء الأخرى التي سرقها اللص؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">The robber stole some money and jewellery.</div><div class="tr" style="margin-bottom:8px">سرق اللص بعض النقود والمجوهرات.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>robber steal</b> — الجواب: <b>money and jewellery</b>.</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q11</span><div class="t"><div class="en">Why is Sue's father getting the window lock replaced?</div><div class="ar">لماذا سيستبدل والد سو قفل النافذة؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">Because the police think that the robber got in the house through the window.</div><div class="tr" style="margin-bottom:8px">لأن الشرطة تعتقد أن اللص دخل المنزل عبر النافذة.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>window lock</b> — الجواب: <b>got in through the window</b> (دخل من النافذة).</div></div></div></div>
+
+    <div class="aa-in" style="padding-top:4px">
+      <div class="khut">
+        <div class="khut-bar">🧩 خمط من سؤال — نموذج الجواب الكامل<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="khut-body">
+          <div class="line"><span class="lbl lbl-q">السؤال</span> Who called the police?</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">Mr Smith</span> called the police.</div>
+          <div class="line"><span class="lbl lbl-q">السؤال</span> Why is Sue upset that her father's computer was stolen?</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> Because her <span class="hl">Science report</span> was <span class="hl">on the hard disk</span>.</div>
+        </div>
+        <div class="khut-note">في أسئلة <b>Who / Why</b> خمّط أداة الاستفهام + الفعل من السؤال وكمّل بـ<b>الجواب المفتاحي</b> فقط — هكذا يضمن لك الدرجة كاملة.</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ===== القطعة 3 ===== -->
+  <article class="passage reveal">
+    <div class="passage-top">
+      <span class="pill" style="background:rgba(52,211,153,.14);color:var(--green);border:1px solid rgba(52,211,153,.4)">قطعة 3</span>
+      <h3>🏠 السلامة المنزلية — Home Safety <small style="color:var(--muted);font-weight:400">(كتاب النشاط ص 40+41)</small></h3>
+    </div>
+
+    <div class="qa"><div class="qq"><span class="num">Q1</span><div class="t"><div class="en">Why should people think about home safety?</div><div class="ar">لماذا ينبغي للناس التفكير في سلامة المنزل؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">Because every year hundreds of houses are robbed.</div><div class="tr" style="margin-bottom:8px">لأن مئات المنازل تتعرض للسرقة كل عام.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>home safety</b> — الجواب: <b>hundreds of houses are robbed</b> (مئات السرقات كل سنة).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q2</span><div class="t"><div class="en">What do thieves usually steal from homes?</div><div class="ar">ما الذي يسرقه اللصوص عادة من المنازل؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">Money, jewellery, computers and even television sets.</div><div class="tr" style="margin-bottom:8px">النقود، المجوهرات، الحواسيب، وحتى أجهزة التلفاز.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>steal from homes</b> — الجواب: <b>money, jewellery, computers, televisions</b>.</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q3</span><div class="t"><div class="en">Who often buys stolen property without realizing it?</div><div class="ar">من الذي يشتري ممتلكات مسروقة غالباً دون أن يدري؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">People in general buy stolen property without knowing anything about it.</div><div class="tr" style="margin-bottom:8px">الناس عموماً يشترون الممتلكات المسروقة دون معرفة ذلك.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>stolen property</b> — الجواب: <b>people in general</b> (الناس العامة).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q4</span><div class="t"><div class="en">How can people prevent burglars from entering through windows?</div><div class="ar">كيف يمكن للناس منع اللصوص من الدخول عبر النوافذ؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">People should make sure windows have good locks, and lock them when you go out.</div><div class="tr" style="margin-bottom:8px">على الناس التأكد من وجود أقفال جيدة للنوافذ وإغلاقها عند الخروج.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>prevent burglars</b> — الجواب: <b>good locks + lock them</b> (أقفال جيدة وإغلاقها).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q5</span><div class="t"><div class="en">Where should people avoid planting trees and bushes for better safety? Why?</div><div class="ar">أين ينبغي تجنب زراعة الأشجار والشجيرات حفاظاً على السلامة؟ ولماذا؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">People should avoid planting trees and bushes near the windows because burglars can hide behind them.</div><div class="tr" style="margin-bottom:8px">ينبغي تجنب زرع الأشجار والشجيرات قرب النوافذ لأن اللصوص قد يختبئون خلفها.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>avoid planting</b> — الجواب: <b>near the windows + burglars hide behind</b>.</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q6</span><div class="t"><div class="en">Find a word/phrase that means: 1) expensive items like gold rings and necklaces — 2) how you feel about an object — 3) things you do for a specific reason — 4) thieves who break into homes — 5) extremely; so much that you can't believe it — 6) very important</div><div class="ar">ابحث في المنشور عن كلمة/تعبير بمعنى التعريفات الستة</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">1) jewellery (المجوهرات) — 2) sentimental value (القيمة العاطفية) — 3) measures (الإجراءات) — 4) burglars (لصوص المنازل) — 5) unbelievably (بشكل لا يُصدَّق) — 6) essential (جوهري/بالغ الأهمية)</div><div class="khut-mini">🔑 تلميح: <b>necklaces and rings</b> → jewellery / <b>an object</b> → sentimental value / <b>specific reason</b> → measures / <b>thieves</b> → burglars / <b>can't believe</b> → unbelievably / <b>important</b> → essential.</div></div></div></div>
+  </article>
+
+  <!-- ===== القطعة 4 ===== -->
+  <article class="passage reveal">
+    <div class="passage-top">
+      <span class="pill" style="background:rgba(167,139,250,.15);color:var(--violet);border:1px solid rgba(167,139,250,.4)">قطعة 4</span>
+      <h3>📡 الرادار — Radar Speed Guns <small style="color:var(--muted);font-weight:400">(كتاب النشاط ص 44+45)</small></h3>
+    </div>
+
+    <div class="qa"><div class="qq"><span class="num">Q1</span><div class="t"><div class="en">When did police officers start using radar speed guns?</div><div class="ar">متى بدأ ضباط الشرطة باستخدام رادارات السرعة؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">Over 70 years ago.</div><div class="tr" style="margin-bottom:8px">قبل أكثر من سبعين سنة.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>start using</b> — الجواب: <b>over 70 years ago</b> (قبل 70 سنة).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q2</span><div class="t"><div class="en">What happens when radio waves from a radar gun hit a car that's stopped?</div><div class="ar">ماذا يحدث عندما تصطدم موجات الرادار بسيارة متوقفة؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">They are the same when they bounce back to the gun.</div><div class="tr" style="margin-bottom:8px">تكون الموجات كما هي عندما ترتد إلى الجهاز.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>car that's stopped</b> — الجواب: <b>the same when they bounce back</b> (ترتد كما هي).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q3</span><div class="t"><div class="en">Can radar guns take pictures?</div><div class="ar">هل تستطيع أجهزة الرادار التقاط الصور؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">Some of them can.</div><div class="tr" style="margin-bottom:8px">بعضها يستطيع.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>take pictures</b> — الجواب: <b>some of them can</b> (بعضها).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q4</span><div class="t"><div class="en">What is a radar detector?</div><div class="ar">ما هو كاشف الرادار؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">Machines that make a beeping sound when they detect a radar gun.</div><div class="tr" style="margin-bottom:8px">أجهزة تصدر صوتاً صغيراً عند اكتشاف جهاز رادار.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>radar detector</b> — الجواب: <b>a beeping sound</b> (صوت تنبيه).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q5</span><div class="t"><div class="en">What other way can drivers find out if a radar gun is being used ahead?</div><div class="ar">ما الطريقة الأخرى لمعرفة السائقين أن راداراً مستخدم أمامهم؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">With apps that use information reported by other drivers.</div><div class="tr" style="margin-bottom:8px">عبر تطبيقات تستخدم معلومات يشاركها سائقون آخرون.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>other way</b> — الجواب: <b>apps</b> (التطبيقات).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q6</span><div class="t"><div class="en">How can mistakes with radar speed guns be avoided?</div><div class="ar">كيف يمكن تجنب أخطاء أجهزة الرادار؟</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">Police officers are trained to use them properly and they are checked and fixed regularly.</div><div class="tr" style="margin-bottom:8px">يتدرب الضباط على استخدامها بشكل صحيح، وتُفحص وتُصلح بانتظام.</div><div class="khut-mini">🔑 تلميح: إذا لقيت <b>mistakes</b> — الجواب: <b>trained + checked and fixed regularly</b> (تدريب + فحص دوري).</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q7</span><div class="t"><div class="en">True (T) or False (F): 1) Police departments don't use radar guns anymore — 2) Radar guns can only calculate the speed of a car moving towards them — 3) Some radar guns are shaped a bit like guns — 4) A radar detector makes a beeping noise if it senses a radar</div><div class="ar">صحيح أم خطأ (1–4)</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">1) False ❌ — 2) False ❌ — 3) True ✔ — 4) True ✔</div><div class="khut-mini">🔑 تلميح: <b>Police departments</b> → خطأ / <b>only calculate</b> → خطأ (كلمة only دائماً فخ!) / <b>like guns</b> → صح / <b>a beeping noise</b> → صح.</div></div></div></div>
+
+    <div class="qa"><div class="qq"><span class="num">Q8</span><div class="t"><div class="en">True (T) or False (F): 5) There are two main problems with radar detectors — 6) Some people think radar guns don't work well — 7) Police must be trained to use the radar gun correctly — 8) Radar guns don't need any maintenance</div><div class="ar">صحيح أم خطأ (5–8)</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">5) True ✔ — 6) True ✔ — 7) True ✔ — 8) False ❌</div><div class="khut-mini">🔑 تلميح: <b>two main problems</b> → صح / <b>don't work well</b> → صح / <b>must be trained</b> → صح / <b>any maintenance</b> → خطأ (يحتاجون صيانة!).</div></div></div></div>
+
+    <div class="aa-in" style="padding-top:4px">
+      <div class="khut">
+        <div class="khut-bar">🧩 خمط من سؤال — أكمل الجُمل (Exercise C)<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="khut-body">
+          <div class="line"><span class="lbl lbl-q">1</span> The first use of radar was to find <span class="hl">airplanes</span> and ______ in a war.</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">ships</span> — السفن</div>
+          <div class="line"><span class="lbl lbl-q">2</span> A radar speed gun sends radio waves, which <span class="hl">hit the car</span> and ______ back.</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">bounce</span> — ترتد</div>
+          <div class="line"><span class="lbl lbl-q">3</span> Radar speed guns work in both directions, so you <span class="hl">can get a</span> ______ even after you've passed the police officer.</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">ticket</span> — مخالفة</div>
+          <div class="line"><span class="lbl lbl-q">4</span> Radar speed guns can be ______ or <span class="hl">fitted</span> in police cars.</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">hand-held</span> — محمولة باليد</div>
+          <div class="line"><span class="lbl lbl-q">5</span> The police know who broke the law <span class="hl">by checking</span> the ______ of the car in photos.</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">number plate</span> — لوحة الأرقام</div>
+          <div class="line"><span class="lbl lbl-q">6</span> <span class="hl">Apps</span> that tell you about speed cameras aren't always ______.</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">reliable</span> — موثوقة</div>
+          <div class="line"><span class="lbl lbl-q">7</span> Radar detectors are not permitted in many places, so you <span class="hl">can receive</span> a ______ for having one.</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">fine</span> — غرامة</div>
+          <div class="line"><span class="lbl lbl-q">8</span> If radar guns are properly checked and fixed regularly, radar speed guns rarely make ______.</div>
+          <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">mistakes</span> — أخطاء</div>
+        </div>
+        <div class="khut-note">أكمل الجُمل راح تجي من القطعة حرفياً — الكلمة المظللة بالسؤال هي <b>مفتاح التلميح</b>: دوّر جملتها بالقطعة وانسخ الكلمة الناقصة.</div>
+      </div>
+    </div>
+
+    <div class="qa"><div class="qq"><span class="num">Q9</span><div class="t"><div class="en">Find a word that means: 1) not friendly — 2) people who break the speed limit — 3) to measure using maths — 4) considers — 5) a fine for going over the speed limit — 6) not allowed by law — 7) to say something is true — 8) actions taken to keep something in good condition</div><div class="ar">ابحث عن كلمة بمعنى التعريفات الثمانية</div></div><span class="chev">▼</span></div>
+      <div class="aa"><div class="aa-in"><div class="ansbox">1) enemy (عدو) — 2) speeders (متجاوزو السرعة) — 3) calculate (يحسب) — 4) takes into account (يأخذ بالاعتبار) — 5) speeding ticket (مخالفة سرعة) — 6) illegal (غير قانوني) — 7) claim (يدّعي) — 8) maintenance (صيانة)</div><div class="khut-mini">🔑 تلميح: <b>break the speed</b> → speeders / <b>using maths</b> → calculate / <b>the speed limit</b> (غرامة) → speeding ticket / <b>not allowed</b> → illegal / <b>say something is true</b> → claim / <b>good condition</b> → maintenance.</div></div></div></div>
+  </article>
+</section>
+
+<!-- ==================== المفردات ==================== -->
+<section class="wrap" id="vocab">
+  <div class="sec-head reveal">
+    <span class="kicker" style="background:rgba(52,211,153,.14);color:var(--green);border:1px solid rgba(52,211,153,.35)">03 — VOCABULARY</span>
+    <h2>المفردات — 6 مجموعات بترجمة عربية</h2>
+    <p>اختر المجموعة وشوف البطاقات ترتيبها — كل بطاقة: الكلمة بالإنجليزي، معناها بالعربي، وحركة تفاعلية عند الماوس.</p>
+  </div>
+
+  <div class="vocab-groups reveal" id="vocab-groups">
+    <button class="vbtn on" data-g="g1">📖 التعريفات</button>
+    <button class="vbtn" data-g="g2">🔗 التوصيل</button>
+    <button class="vbtn" data-g="g3">✂️ الاختصارات</button>
+    <button class="vbtn" data-g="g4">🎩 رسمي ↔ غير رسمي</button>
+    <button class="vbtn" data-g="g5">🔤 أكمل الحروف المفقودة</button>
+    <button class="vbtn" data-g="g6">🧩 عبارات مهمة</button>
+  </div>
+  <div class="vocab-grid" id="vocab-grid"></div>
+</section>
+
+<!-- ==================== الاختبار ==================== -->
+<section class="wrap" id="quiz">
+  <div class="sec-head reveal">
+    <span class="kicker" style="background:rgba(255,107,107,.14);color:var(--red);border:1px solid rgba(255,107,107,.35)">04 — QUIZ</span>
+    <h2>الاختبار التفاعلي — 12 سؤال وزارية</h2>
+    <p>اختبر نفسك بأسئلة الوزارية: كل سؤال ويا تلميح وشرح للحل. جاوب وتوانة شوف نتيجتك بالدائرة المتحركة.</p>
+  </div>
+
+  <div class="quiz-box reveal" id="quiz-main">
+    <div class="quiz-progress"><i id="qp"></i></div>
+    <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-bottom:14px">
+      <span id="q-count"></span><span id="q-score"></span>
+    </div>
+    <div class="q-text" id="q-text"></div>
+    <div class="q-hint" id="q-hint"></div>
+    <div class="q-opts" id="q-opts"></div>
+    <div class="q-exp" id="q-exp"></div>
+    <button class="next-btn" id="q-next">السؤال التالي ←</button>
+  </div>
+
+  <div class="quiz-box result" id="quiz-result">
+    <div class="score-circle" style="--p:0"><span id="score-txt">0/12</span></div>
+    <h3 id="result-title" style="font-family:'Cairo';font-weight:900;margin-bottom:8px"></h3>
+    <p id="result-msg" style="color:var(--muted);margin-bottom:6px"></p>
+    <button class="restart" id="q-restart">🔄 إعادة الاختبار</button>
+  </div>
+</section>
+
+<footer>
+  <p>الوحدة الثانية — <b>Police &amp; Safety</b> · English for Iraq · الصف السادس الإعدادي</p>
+  <p style="margin-top:6px">من ملزمة المراجعة المركزة — أستاذ علي الجبوري 🌟 #Never_giveup</p>
+</footer>
+
+<div class="bg-fx"><div class="orb" style="background:var(--blue)"></div><div class="orb" style="background:var(--pink)"></div><div class="orb" style="background:var(--violet)"></div><div class="grain"></div></div>
+
+<script>
+/* ===== شريط التقدم ===== */
+const progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+
+/* ===== ظهور العناصر ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+}),{threshold:.12});
+document.querySelectorAll('.reveal,.steps').forEach(el=>io.observe(el));
+document.querySelectorAll('.steps').forEach(s=>{
+  new IntersectionObserver((es,ob)=>es.forEach(e=>{
+    if(e.isIntersecting){[...s.children].forEach((st,i)=>setTimeout(()=>st.classList.add('in'),i*140));ob.disconnect();}
+  }),{threshold:.2}).observe(s);
+});
+
+/* ===== 3D تفاعل مع حركة الماوس ===== */
+document.querySelectorAll('.rule,.passage,.stat,.vcard').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform='';});
+});
+
+/* ===== أكورديون القطع ===== */
+document.querySelectorAll('.qa .qq').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const qa=q.parentElement, open=qa.classList.contains('open');
+    qa.parentElement.querySelectorAll('.qa.open').forEach(o=>o.classList.remove('open'));
+    if(!open)qa.classList.add('open');
+  });
+});
+
+/* ===== تمييز الروابط بالتنقل ===== */
+const secs=['grammar','passages','vocab','quiz'].map(id=>document.getElementById(id));
+const links=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='grammar';
+  secs.forEach(s=>{if(s&&window.scrollY>=s.offsetTop-140)cur=s.id;});
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+
+/* ===== المفردات ===== */
+const VOCAB={
+  g1:[
+    {en:'laws',ar:'القوانين — rules that everybody in the country must follow'},
+    {en:'investigate',ar:'يحقق — get information about a crime'},
+    {en:'arrest',ar:'يعتقل — put someone in prison'},
+    {en:'witness',ar:'الشاهد — a person who saw or heard something at the time of a crime'},
+    {en:'pickpocket',ar:'النشال — a person who steals money from your pocket'}
+  ],
+  g2:[
+    {en:'unattended',ar:'مهملة / بدون مراقبة — without someone looking after it'},
+    {en:'baggage',ar:'الأمتعة — bags and suitcases that carry your possessions'},
+    {en:'empty',ar:'فارغ — there is nothing in it'},
+    {en:'dispose of',ar:'يتخلص من — throw away / get rid of'},
+    {en:'declare',ar:'يصرّح عن — say you are carrying something you pay duty on'},
+    {en:'screening',ar:'التفتيش — when passengers or bags are inspected'},
+    {en:'liquid rule',ar:'قانون السوائل — the amount of liquid allowed in bags'},
+    {en:'customs',ar:'الجمارك — responsible for regulating international trade'}
+  ],
+  g3:[
+    {en:'office bldgs.',ar:'office buildings — مباني مكتبية'},
+    {en:'18 yrs.',ar:'18 years — 18 سنة'},
+    {en:'spk. Engl. and Arab.',ar:'Speak English and Arabic — يتحدث الإنجليزية والعربية'},
+    {en:'avail. at wknds.',ar:'available at weekends — متاح بنهاية الأسبوع'},
+    {en:'driving lic.',ar:'driving licence — رخصة قيادة'},
+    {en:'co.',ar:'company — شركة'},
+    {en:'comp.',ar:'computer — حاسوب'},
+    {en:'appt.',ar:'appointment — موعد'},
+    {en:'exp.',ar:'experience — خبرة'},
+    {en:'freq.',ar:'frequent — متكرر'}
+  ],
+  g4:[
+    {en:'occurred',ar:'رسمي: حدث ← غير رسمي: happened'},
+    {en:'injured',ar:'رسمي: مُصاب ← غير رسمي: hurt'},
+    {en:'alerted',ar:'رسمي: نبّه/اتصل ← غير رسمي: called'},
+    {en:'investigate',ar:'رسمي: يحقق ← غير رسمي: find out'},
+    {en:'property',ar:'رسمي: ممتلكات ← غير رسمي: things'},
+    {en:'robber',ar:'رسمي: لص ← غير رسمي: burglar'}
+  ],
+  g5:[
+    {en:'scrty grds',ar:'security guards — حراس أمن'},
+    {en:'plc offcrs',ar:'police officers — ضباط شرطة'},
+    {en:'cmptr tchncns',ar:'computer technicians — فنيو حاسوب'},
+    {en:'scrty xprts',ar:'security experts — خبراء أمن'},
+    {en:'cstms ffcrs',ar:'customs officers — ضباط جمارك'},
+    {en:'mtl dtctr',ar:'metal detector — جهاز كشف المعادن'},
+    {en:'X-ry mchn',ar:'X-ray machine — جهاز الأشعة السينية'},
+    {en:'rdr spd gn',ar:'radar speed gun — رادار السرعة'},
+    {en:'fngrprnts',ar:'fingerprints — بصمات الأصابع'},
+    {en:'ftprnts',ar:'footprints — آثار الأقدام'},
+    {en:'wtnss ntrvws',ar:'witness interviews — مقابلات الشهود'}
+  ],
+  g6:[
+    {en:'security camera',ar:'كاميرا مراقبة'},
+    {en:'metal detector',ar:'جهاز كشف المعادن'},
+    {en:'X-ray machine',ar:'جهاز الأشعة السينية'},
+    {en:'speed limit',ar:'الحد الأقصى للسرعة'},
+    {en:'speeding ticket',ar:'مخالفة سرعة'},
+    {en:'radar speed gun',ar:'جهاز رادار لقياس السرعة'},
+    {en:'conveyor belt',ar:'حزام ناقل'}
+  ]
+};
+const vg=document.getElementById('vocab-grid');
+function renderVocab(g){
+  vg.innerHTML='';
+  VOCAB[g].forEach((v,i)=>{
+    const d=document.createElement('div');
+    d.className='vcard';
+    d.style.animation=`floatUp .5s ${i*0.05}s backwards`;
+    d.innerHTML=`<div class="en">${v.en}</div><div class="ar">${v.ar}</div>`;
+    vg.appendChild(d);
+    cardTilt(d);
+  });
+}
+function cardTilt(c){
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-7px)`;
+  });
+  c.addEventListener('mouseleave',()=>{c.style.transform='';});
+}
+document.querySelectorAll('.vbtn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.vbtn').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    renderVocab(b.dataset.g);
+  });
+});
+renderVocab('g1');
+
+/* ===== الاختبار ===== */
+const QUIZ=[
+ {q:"Please put out your cigarette. You ___ smoke in the police station.",hint:"🔑 تلميح: ممنوع + عقوبة = ...؟",
+  opts:["mustn't","don't have to","needn't","have to"],a:0,
+  exp:"المنع مع عقوبة → mustn't. أما don't have to و needn't فمعناها (غير ضروري) وماكو عقوبة."},
+ {q:"There's petrol in the car, so you ___ go to the petrol station.",hint:"🔑 تلميح: اكو بنزين بالسيارة = غير ضروري...",
+  opts:["don't have to","mustn't","must","have to"],a:0,
+  exp:"(not necessary) ← don't have to / needn't. خمط من سؤال: There's petrol = سبب عدم الضرورة."},
+ {q:"Empty your pockets. (make a polite request)",hint:"🔑 تلميح: الفعل empty من مجموعة أفغال (you) — show, give, tell, empty...",
+  opts:["Would you empty your pockets, please?","May I empty your pockets, please?","Could I empty your pockets, please?","You empty your pockets, please?"],a:0,
+  exp:"الفعل empty من قائمة (you) ← Would you / Could you / Can you + empty + please? والفعل يبقى مجرد."},
+ {q:"___ a cup of coffee? (offer)",hint:"🔑 تلميح: العرض مع اسم (noun) ← Would you like + noun",
+  opts:["Would you like","Do you like","Shall I like","Let's like"],a:0,
+  exp:"للعرض: Would you like + اسم (a cup of coffee) أو Would you like to + V1."},
+ {q:"نقرأ المجلات مع بعض؟ (اقتراح)",hint:"🔑 تلميح: الاقتراح لنا معاً ← Let's / Shall we / We could",
+  opts:["Shall we read the magazines?","Shall I read the magazines?","Would you like read the magazines?","Do we read the magazines?"],a:0,
+  exp:"الاقتراح: Shall we + V1 (للجماعة). Shall I للعرض المفرد."},
+ {q:"I think travelers ___ carry their passports.",hint:"🔑 تلميح: I think ← should (توقع) — احذف will",
+  opts:["should","shouldn't","will","mustn't"],a:0,
+  exp:"قاعدة التوقع: I think ← should / I don't think ← shouldn't — واحذف will واستبدل is/are بـ be."},
+ {q:"It's not necessary for you to pick me up. I'll get a taxi. (not have)",hint:"🔑 تلميح: It's not necessary = ...؟",
+  opts:["You don't have to pick me up.","You mustn't pick me up.","You haven't to pick me up.","You needn't to pick me up."],a:0,
+  exp:"It's not necessary ← don't have to (أو doesn't need to). خمط: pick me up تنخمط من السؤال."},
+ {q:"It's necessary for Basim to pay more attention when he's driving. (need)",hint:"🔑 تلميح: It's necessary for + اسم مفرد ← ...",
+  opts:["Basim needs to pay more attention","Basim need to pay more attention","Basim needs paying more attention","Basim don't need to pay"],a:0,
+  exp:"It's necessary for + مفرد ← needs to (مع s). مع الجمع ← need to."},
+ {q:"Somebody stole their television. (use the correct form of have)",hint:"🔑 تلميح: Somebody + فعل ماضي ← الفاعل من صيغة التملك",
+  opts:["They had their television stolen.","They have their television stole.","They had stole their television.","They has their television stolen."],a:0,
+  exp:"احذف somebody واشتق الفاعل من their ← They + had + المفعول + V3 (stolen)."},
+ {q:"The leaves fell because of the wind. (make)",hint:"🔑 تلميح: make + المفعول + V1 مجرد (بدون to)",
+  opts:["The wind made the leaves fall.","The wind made the leaves to fall.","The wind has made the leaves fell.","The wind makes the leaves falling."],a:0,
+  exp:"make + المفعول + فعل مجرد: The wind made the leaves fall. (بدون to)"},
+ {q:"I've studied hard for the test, so I think I'll pass. (should)",hint:"🔑 تلميح: I think ← should واحذف will",
+  opts:["I should pass","I should passed","I shouldn't pass","I will should pass"],a:0,
+  exp:"I think + will ← تتحول لـ should: I should pass. (من دروس الأستاذ نفسها!)"},
+ {q:"While Ali ___ dinner, the phone ___.",hint:"🔑 تلميح: While + ماضي مستمر ... والحدث القصير ماضي بسيط",
+  opts:["was having / knocked","had / was knocking","was having / was knocking","is having / knocked"],a:0,
+  exp:"While + past continuous (was having) والحدث المقطِّع past simple (knocked)."}
+];
+let qi=0,score=0,locked=false;
+const $=id=>document.getElementById(id);
+function showQ(){
+  locked=false;
+  const q=QUIZ[qi];
+  $('qp').style.width=(qi/QUIZ.length*100)+'%';
+  $('q-count').textContent=`سؤال ${qi+1} من ${QUIZ.length}`;
+  $('q-score').textContent=`النقاط: ${score} ⭐`;
+  $('q-text').textContent=q.q;
+  $('q-hint').textContent=q.hint;
+  $('q-exp').classList.remove('show');
+  $('q-next').classList.remove('on');
+  const box=$('q-opts');box.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const d=document.createElement('div');
+    d.className='opt';d.textContent=o;
+    d.onclick=()=>pick(i,d);
+    box.appendChild(d);
+  });
+}
+function pick(i,el){
+  if(locked)return;locked=true;
+  const q=QUIZ[qi];
+  [...$('q-opts').children].forEach((c,j)=>{
+    if(j===q.a)c.classList.add('correct');
+  });
+  if(i===q.a){score++;$('q-score').textContent=`النقاط: ${score} ⭐`;}
+  else el.classList.add('wrong');
+  $('q-exp').textContent='💡 '+q.exp;
+  $('q-exp').classList.add('show');
+  $('q-next').classList.add('on');
+}
+$('q-next').onclick=()=>{
+  qi++;
+  if(qi<QUIZ.length)showQ();
+  else showResult();
+};
+function showResult(){
+  $('quiz-main').style.display='none';
+  const res=$('quiz-result');res.classList.add('show');
+  const p=Math.round(score/QUIZ.length*100);
+  $('score-txt').textContent=`${score}/${QUIZ.length}`;
+  setTimeout(()=>{$('quiz-result').querySelector('.score-circle').style.setProperty('--p',p);},100);
+  let t,m;
+  if(p>=90){t='🏆 ممتاز! أنت نجمة الوحدة الثانية';m='درجة كاملة تقريباً — جاهز للامتحان الوزاري بإذن الله!';}
+  else if(p>=70){t='🎉 كولش حلو! قريب من الامتياز';m='راجع الأسئلة اللي غلطت بيها من القواعد والقطع فوق ورجع جرّب.';}
+  else if(p>=50){t='💪 مزيين، بس محتاج مراجعة';m='ارجع لقسم القواعد واقرأ طريقة الحل خطوة بخطوة ثم أعد الاختبار.';}
+  else{t='📚 لا تستسلم — أعد المحاولة';m='ابدأ من القاعدة الأولى وذكّر التلميحات، وبعدين جرّب الاختبار مرة ثانية!';}
+  $('result-title').textContent=t;
+  $('result-msg').textContent=m;
+}
+$('q-restart').onclick=()=>{
+  qi=0;score=0;
+  $('quiz-result').classList.remove('show');
+  $('quiz-result').querySelector('.score-circle').style.setProperty('--p',0);
+  $('quiz-main').style.display='';
+  showQ();
+};
+showQ();
+</script>
+</body>
+</html>
