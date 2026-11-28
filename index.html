@@ -203,8 +203,8 @@ h1.title{font-family:'Cairo';font-size:clamp(2.2rem,6vw,4.2rem);font-weight:900;
 .qa .qq .ar{color:var(--muted);font-size:.83rem}
 .qa .chev{color:var(--muted);transition:.35s;padding-top:4px}
 .qa.open .chev{transform:rotate(180deg)}
-.qa .aa{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.7,.3,1)}
-.qa.open .aa{max-height:460px}
+.qa .aa{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.2,.7,.3,1)}
+.qa.open .aa{max-height:6000px}
 .qa .aa-in{padding:6px 26px 18px 40px}
 .ansbox{direction:ltr;text-align:left;background:rgba(52,211,153,.09);border:1px solid rgba(52,211,153,.35);
   border-radius:12px;padding:11px 16px;color:#c8ffe3;font-weight:600;font-size:.93rem;margin-bottom:8px}
@@ -308,6 +308,37 @@ footer b{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-backg
 @keyframes spin3d{from{transform:rotate3d(1,1,0,0deg)}to{transform:rotate3d(1,1,0,360deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}.reveal{opacity:1;transform:none}.step{opacity:1;transform:none}}
 
+/* ===== تمارين الكتاب نصاً — إطار 3D ===== */
+.exbook{border-radius:16px;overflow:hidden;border:1px solid rgba(77,163,255,.4);margin:8px 0 22px;background:rgba(77,163,255,.06);position:relative;transform-style:preserve-3d;transition:transform .35s,box-shadow .35s;animation:exBookIn .6s backwards cubic-bezier(.2,1.2,.4,1)}
+@keyframes exBookIn{from{opacity:0;transform:perspective(900px) rotateX(-7deg) translateY(22px)}to{opacity:1;transform:none}}
+.exbook:hover{transform:perspective(800px) rotateX(1.2deg) rotateY(-1.2deg) translateY(-3px);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.exbook-bar{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,rgba(77,163,255,.4),rgba(34,211,238,.22));padding:11px 18px;font-family:'Cairo';font-weight:800;font-size:.92rem;color:#fff;position:relative;overflow:hidden}
+.exbook-bar::after{content:"";position:absolute;top:0;height:100%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);animation:sheen 3.4s infinite}
+.exbook-bar .dots{display:flex;gap:5px;margin-inline-start:auto}
+.exbook-bar .dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5);animation:blink 1.4s infinite}
+.exbook-bar .dots i:nth-child(2){animation-delay:.2s}.exbook-bar .dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.5}50%{opacity:1}}
+.exbook-sub{padding:9px 18px 2px;color:var(--muted);font-size:.8rem;direction:rtl;text-align:right}
+.exbook-sub b{color:var(--cyan)}
+.ex-item{display:flex;gap:11px;align-items:flex-start;padding:10px 18px;border-top:1px dashed rgba(255,255,255,.09);direction:ltr;text-align:left;font-size:.92rem;opacity:0;animation:exIn .5s forwards cubic-bezier(.2,1.2,.4,1)}
+@keyframes exIn{from{opacity:0;transform:translateX(-20px) rotateY(7deg)}to{opacity:1;transform:none}}
+.exbook:hover .ex-item{background:rgba(255,255,255,.028)}
+.ex-num{flex-shrink:0;margin-top:2px;color:#3b2b00;background:linear-gradient(135deg,#ffd166,#ffb347);border-radius:9px;min-width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-family:'Cairo';font-weight:900;font-size:.78rem;box-shadow:0 3px 9px rgba(255,209,102,.35)}
+.ex-main{flex:1;min-width:0}
+.ex-q{color:#e7ecff;line-height:1.55}
+.ex-q b{color:var(--cyan)}
+.ex-q i{color:var(--muted);font-style:normal;font-family:'Cairo';font-size:.8rem;background:rgba(255,255,255,.06);border-radius:6px;padding:1px 7px}
+.ex-a{margin-top:4px;color:var(--gold);font-weight:700;line-height:1.55}
+.ex-a b{background:rgba(255,209,102,.2);border-bottom:2px solid var(--gold);border-radius:4px;padding:0 4px;font-weight:900}
+.ex-tr{margin-top:4px;direction:rtl;text-align:right;color:var(--muted);font-size:.82rem;line-height:1.7}
+.ex-tr::before{content:"🌐 ترجمة: ";color:var(--violet);font-family:'Cairo';font-weight:800}
+.ex-note{padding:9px 18px;background:rgba(255,159,67,.08);border-top:1px solid rgba(255,159,67,.25);color:#ffc98a;font-size:.82rem;direction:rtl;text-align:right}
+.ex-note b{color:var(--orange)}
+@media (max-width:640px){
+  .chip{white-space:normal;font-size:.82rem}
+  .ex-item{font-size:.86rem;padding:9px 13px}
+  .exbook-bar{font-size:.85rem;padding:9px 13px}
+}
 @media (max-width:640px){
   .example{grid-template-columns:1fr}
   .rule-num{display:none}
@@ -410,6 +441,32 @@ footer b{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-backg
       <div class="example"><div class="q"><b>Q:</b> We need to check these radar speed guns once a month. (must)</div><div class="a"><b>A:</b> These radar speed guns <b>must be</b> checked once a month.</div><div class="tr">يجب فحص أجهزة الرادار هذه مرة بالشهر.</div></div>
       <div class="example"><div class="q"><b>Q:</b> Drivers mustn't go over the speed limit.</div><div class="tr">يمنع على السائقين تجاوز الحد الأقصى للسرعة.</div></div>
       <div class="example"><div class="q"><b>Q:</b> Detectives in many countries needn't wear a uniform.</div><div class="tr">المحققون في دول كثيرة لا يحتاجون لارتداء الزي الرسمي.</div></div>
+      <div class="exbook">
+        <div class="exbook-bar">📘 تمرين F ص 26 — من الملزمة نصاً<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="exbook-sub">Use <b>must, mustn't, have to, don't have to, need to</b> and <b>needn't</b> to complete the sentences. More than one answer might be possible.</div>
+        <div class="ex-item"><span class="ex-num">1</span><div class="ex-main"><div class="ex-q">When you get in a car, you <b>must – have to – need to</b> put on your seat belt.</div><div class="ex-tr">عندما تركب السيارة، يجب أن تلبس حزام الأمان.</div></div></div>
+        <div class="ex-item"><span class="ex-num">2</span><div class="ex-main"><div class="ex-q">There's petrol in the car, so you <b>needn't – don't have to</b> go to the petrol station.</div><div class="ex-tr">يوجد بنزين في السيارة، لذلك لا حاجة للذهاب إلى محطة البنزين.</div></div></div>
+        <div class="ex-item"><span class="ex-num">3</span><div class="ex-main"><div class="ex-q">You're driving too fast! You <b>must – have to – need to</b> slow down.</div><div class="ex-tr">أنت تقود بسرعة كبيرة! يجب أن تبطئ.</div></div></div>
+        <div class="ex-item"><span class="ex-num">4</span><div class="ex-main"><div class="ex-q">Please put out your cigarette. You <b>mustn't</b> smoke in the police station.</div><div class="ex-tr">أطفئ سيجارتك. يُمنع التدخين في مركز الشرطة.</div></div></div>
+        <div class="ex-item"><span class="ex-num">5</span><div class="ex-main"><div class="ex-q">You <b>needn't – don't have to</b> pick me up in the car — I'll get the bus.</div><div class="ex-tr">لا حاجة أن تأتي لتقلني بالسيارة — سآخذ الحافلة.</div></div></div>
+        <div class="ex-item"><span class="ex-num">6</span><div class="ex-main"><div class="ex-q">Police officers <b>must – have to – need to</b> prevent crimes.</div><div class="ex-tr">على رجال الشرطة منع الجرائم.</div></div></div>
+        <div class="ex-item"><span class="ex-num">7</span><div class="ex-main"><div class="ex-q">I <b>mustn't</b> be back later than 8 o'clock tonight, or my parents will be angry.</div><div class="ex-tr">يجب ألا أعود بعد الثامنة الليلة، وإلا سيغضب والديّ.</div></div></div>
+        <div class="ex-item"><span class="ex-num">8</span><div class="ex-main"><div class="ex-q">Drivers <b>mustn't</b> go over the speed limit at any point.</div><div class="ex-tr">يُمنع على السائقين تجاوز الحد الأقصى للسرعة في أي وقت.</div></div></div>
+        <div class="ex-item"><span class="ex-num">9</span><div class="ex-main"><div class="ex-q">Detectives in many countries <b>needn't – don't have to</b> wear a uniform, but traffic officers usually do.</div><div class="ex-tr">المحققون في دول كثيرة لا يضطرون لارتداء الزي الرسمي، لكن ضباط المرور يرتدونه عادة.</div></div></div>
+        <div class="ex-item"><span class="ex-num">10</span><div class="ex-main"><div class="ex-q">If you see an accident, you <b>must – have to – need to</b> go to the police station and give a statement as a witness.</div><div class="ex-tr">إذا شاهدت حادثاً، يجب أن تذهب إلى مركز الشرطة وتعطي شهادة كشاهد.</div></div></div>
+        <div class="ex-note"><b>تلميح:</b> عاقبة = عقوبة ← mustn't • غير ضروري ← needn't / don't have to • ضروري ← must / have to / need to</div>
+      </div>
+      <div class="exbook">
+        <div class="exbook-bar">📘 تمرين التحويل ص 27 — Complete the second sentence so that it has the same meaning as the first<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="exbook-sub">استخدم الكلمة المطلوبة بين الأقواس حتى تكون الجملة الثانية بنفس معنى الأولى — <b>تمرين الوزاري المفضل</b>.</div>
+        <div class="ex-item"><span class="ex-num">1</span><div class="ex-main"><div class="ex-q">It's not necessary for you to pick me up. I'll get a taxi. <i>(not have)</i></div><div class="ex-a">→ You <b>don't have to</b> pick me up. I'll get a taxi.</div><div class="ex-tr">ليس عليك أن تقلني، سآخذ سيارة أجرة.</div></div></div>
+        <div class="ex-item"><span class="ex-num">2</span><div class="ex-main"><div class="ex-q">You must remember to turn on the alarm. <i>(must not)</i></div><div class="ex-a">→ You <b>mustn't forget</b> to turn on the alarm.</div><div class="ex-tr">يجب أن تتذكر تشغيل الإنذار ← يجب ألا تنسى تشغيله.</div></div></div>
+        <div class="ex-item"><span class="ex-num">3</span><div class="ex-main"><div class="ex-q">It's necessary for Basim to pay more attention when he's driving. <i>(need)</i></div><div class="ex-a">→ Basim <b>needs to</b> pay more attention when he's driving.</div><div class="ex-tr">من الضروري أن ينتبه باسم أكثر أثناء القيادة.</div></div></div>
+        <div class="ex-item"><span class="ex-num">4</span><div class="ex-main"><div class="ex-q">It's not necessary for a security guard to carry a gun. <i>(not need)</i></div><div class="ex-a">→ A security guard <b>doesn't need to</b> carry a gun.</div><div class="ex-tr">ليس من الضروري أن يحمل الحارس سلاحاً.</div></div></div>
+        <div class="ex-item"><span class="ex-num">5</span><div class="ex-main"><div class="ex-q">We need to check these radar speed guns once a month. <i>(must)</i></div><div class="ex-a">→ These radar speed guns <b>must be</b> checked once a month.</div><div class="ex-tr">نحتاج لفحص أجهزة الرادار هذه مرة واحدة بالشهر.</div></div></div>
+        <div class="ex-item"><span class="ex-num">6</span><div class="ex-main"><div class="ex-q">It's necessary for Malik to join the military service when he turns 18. <i>(has)</i></div><div class="ex-a">→ Malik <b>has to</b> join the military service when he turns 18.</div><div class="ex-tr">من الضروري أن يلتحق مالك بالخدمة العسكرية عند بلوغه 18.</div></div></div>
+        <div class="ex-note"><b>ملاحظة الأستاذ:</b> هذا التمرين يستخدم صيغة (necessary / not necessary) التي ذكرناها بالأعلى.</div>
+      </div>
     </div>
   </article>
 
@@ -458,6 +515,27 @@ footer b{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-backg
         <div class="khut-note">لوجود الفعل <b>empty</b> استخدمنا ضمير <b>you</b> — وجملة <b>empty your pockets</b> مخمطة من السؤال.</div>
       </div>
       <div class="example"><div class="q"><b>Q:</b> See your tickets. (polite request)</div><div class="a"><b>A:</b> May I / Could I / Can I <b>see your tickets</b>, please?</div><div class="tr">أيمكنني أن أرى تذاكركم من فضلكم؟ (لوجود see استخدمنا I)</div></div>
+      <div class="exbook">
+        <div class="exbook-bar">📘 تمرين B ص 29 — Put the words in the correct order to form sentences<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="exbook-sub">رتب الكلمات لتكوّن جملاً صحيحة — <b>كتاب النشاط ص 23</b>.</div>
+        <div class="ex-item"><span class="ex-num">1</span><div class="ex-main"><div class="ex-q">to eat / we / board / get / something / Shall / before / we / ?</div><div class="ex-a">→ <b>Shall we get something to eat</b> before we board?</div><div class="ex-tr">هل نأكل شيئاً قبل أن نصعد إلى الطائرة؟</div></div></div>
+        <div class="ex-item"><span class="ex-num">2</span><div class="ex-main"><div class="ex-q">newspaper, / you / me / get / please / Can / a / ?</div><div class="ex-a">→ <b>Can you get me a newspaper</b>, please?</div><div class="ex-tr">هل يمكنك أن تجلب لي جريدة من فضلك؟</div></div></div>
+        <div class="ex-item"><span class="ex-num">3</span><div class="ex-main"><div class="ex-q">passport / please / you / open / the photo page, / Would / your / on / ?</div><div class="ex-a">→ <b>Would you open your passport</b> on the photo page, please?</div><div class="ex-tr">هل تفتح جواز سفرك على صفحة الصورة من فضلك؟</div></div></div>
+        <div class="ex-item"><span class="ex-num">4</span><div class="ex-main"><div class="ex-q">you / your bag, / take / Could / out of / please / your laptop / ?</div><div class="ex-a">→ <b>Could you take your laptop</b> out of your bag, please?</div><div class="ex-tr">هل يمكنك إخراج حاسوبك من حقيبتك من فضلك؟</div></div></div>
+        <div class="ex-item"><span class="ex-num">5</span><div class="ex-main"><div class="ex-q">will / for you / I / that bag / carry / if / want / you / .</div><div class="ex-a">→ <b>I will carry that for you</b> if you want.</div><div class="ex-tr">سأحمل تلك الحقيبة عنك إذا أردت.</div></div></div>
+        <div class="ex-item"><span class="ex-num">6</span><div class="ex-main"><div class="ex-q">pack / You / yourself / should / bags / always / your / .</div><div class="ex-a">→ <b>You should always pack your bags</b> yourself.</div><div class="ex-tr">يجب دائماً أن تحزم حقائبك بنفسك.</div></div></div>
+        <div class="ex-note"><b>ملاحظة الأستاذ:</b> هذا التمرين يعتمد على المفهوم بشكل أساسي لكن يمكن التسيطر عليه بالحفظ.</div>
+      </div>
+      <div class="exbook">
+        <div class="exbook-bar">📘 تمرين E ص 29 — Choose the correct option<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="exbook-sub">اختر الخيار الصحيح لإكمال الجمل — <b>كتاب النشاط ص 33</b>.</div>
+        <div class="ex-item"><span class="ex-num">1</span><div class="ex-main"><div class="ex-q"><b>Could</b> / Do you give me your passport?</div><div class="ex-tr">هل يمكنك أن تعطيني جواز سفرك؟</div></div></div>
+        <div class="ex-item"><span class="ex-num">2</span><div class="ex-main"><div class="ex-q"><b>Shall</b> / Would I help you with your baggage?</div><div class="ex-tr">أساعدك في حقائبك؟</div></div></div>
+        <div class="ex-item"><span class="ex-num">3</span><div class="ex-main"><div class="ex-q">You <b>should</b> / shouldn't keep your passport in a safe place.</div><div class="ex-tr">يجب أن تحفظ جواز سفرك في مكان آمن.</div></div></div>
+        <div class="ex-item"><span class="ex-num">4</span><div class="ex-main"><div class="ex-q"><b>Can</b> / Shall I see your ticket, please?</div><div class="ex-tr">هل يمكنني رؤية تذكرتك من فضلك؟</div></div></div>
+        <div class="ex-item"><span class="ex-num">5</span><div class="ex-main"><div class="ex-q">She <b>should</b> / couldn't go to the shops before the plane leaves.</div><div class="ex-tr">يجب أن تذهب إلى المتاجر قبل أن تقلع الطائرة.</div></div></div>
+        <div class="ex-item"><span class="ex-num">6</span><div class="ex-main"><div class="ex-q"><b>Shall</b> / Must we take a taxi to the airport?</div><div class="ex-tr">هل نأخذ سيارة أجرة إلى المطار؟</div></div></div>
+      </div>
     </div>
   </article>
 
@@ -683,6 +761,38 @@ footer b{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-backg
       <div class="example"><div class="q"><b>Q:</b> He is asking someone to cut his hair. (have)</div><div class="a"><b>A:</b> He <b>is having his hair cut</b>.</div><div class="tr">هو يقوم بقص شعره (عند الحلاق).</div></div>
       <div class="example"><div class="q"><b>Q:</b> Someone will build her room. (have)</div><div class="a"><b>A:</b> She <b>will have her room built</b>.</div><div class="tr">ستطلب بناء غرفتها.</div></div>
       <div class="example"><div class="q"><b>Q:</b> A photographer took a picture of the witness. (get)</div><div class="a"><b>A:</b> The witness <b>had / got his picture taken</b>.</div><div class="tr">الشاهد قام بتصوير صورته عند المصور.</div></div>
+      <div class="exbook">
+        <div class="exbook-bar">📘 تمرين B ص 35 — Rewrite the sentences with the correct form of have, get or make<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="exbook-sub">أعد كتابة الجمل بالصيغة الصحيحة من <b>have / get / make</b> — كتاب النشاط ص 39.</div>
+        <div class="ex-item"><span class="ex-num">1</span><div class="ex-main"><div class="ex-q">I asked somebody to cut my hair.</div><div class="ex-a">→ I <b>had my hair cut</b>.</div><div class="ex-tr">طلبت من أحدهم أن يقص شعري.</div></div></div>
+        <div class="ex-item"><span class="ex-num">2</span><div class="ex-main"><div class="ex-q">Someone is repairing my computer.</div><div class="ex-a">→ I'm <b>getting my computer repaired</b>. Can I borrow yours?</div><div class="ex-tr">أحدهم يصلح حاسوبي الآن. هل يمكنني استعارة حاسوبك؟</div></div></div>
+        <div class="ex-item"><span class="ex-num">3</span><div class="ex-main"><div class="ex-q">He looked outside because he heard a noise.</div><div class="ex-a">→ The noise <b>made him look outside</b>.</div><div class="ex-tr">نظر إلى الخارج لأنه سمع ضجيجاً.</div></div></div>
+        <div class="ex-item"><span class="ex-num">4</span><div class="ex-main"><div class="ex-q">The leaves fell because of the wind.</div><div class="ex-a">→ The wind <b>made the leaves fall</b>.</div><div class="ex-tr">سقطت الأوراق بسبب الريح.</div></div></div>
+        <div class="ex-item"><span class="ex-num">5</span><div class="ex-main"><div class="ex-q">A photographer took a picture of the witness.</div><div class="ex-a">→ The witness <b>had / got his picture taken</b>.</div><div class="ex-tr">التقط مصور صورة للشاهد.</div></div></div>
+      </div>
+      <div class="exbook">
+        <div class="exbook-bar">📘 تمرين C ص 35 — Put the words in order to complete the sentences<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="exbook-sub">رتّب الكلمات لإكمال الجمل — <b>كتاب النشاط ص 46</b>.</div>
+        <div class="ex-item"><span class="ex-num">1</span><div class="ex-main"><div class="ex-q">My ______ once a month. <i>(has / brother / his / cut / hair)</i></div><div class="ex-a">→ My brother <b>has his hair cut</b> once a month.</div><div class="ex-tr">يقص شقيقي شعره مرة واحدة بالشهر.</div></div></div>
+        <div class="ex-item"><span class="ex-num">2</span><div class="ex-main"><div class="ex-q">Marwa ______ yesterday, and she needs glasses. <i>(tested / had / eyes / her)</i></div><div class="ex-a">→ Marwa <b>had her eyes tested</b> yesterday, and she needs glasses.</div><div class="ex-tr">فحصت مروا عينيها أمس، وهي تحتاج نظارة.</div></div></div>
+        <div class="ex-item"><span class="ex-num">3</span><div class="ex-main"><div class="ex-q">I hope you're hungry, because ______. <i>(having / I'm / some / delivered / pizza)</i></div><div class="ex-a">→ I'm <b>having some pizza delivered</b>.</div><div class="ex-tr">آمل أنك جائع، لأنني سأطلب توصيل بيتزا.</div></div></div>
+        <div class="ex-item"><span class="ex-num">4</span><div class="ex-main"><div class="ex-q">My ______ before I could go out. <i>(tidy / parents / me / room / my / made)</i></div><div class="ex-a">→ My parents <b>made me tidy my room</b> before I could go out.</div><div class="ex-tr">أجبرني والداي على ترتيب غرفتي قبل أن أخرج.</div></div></div>
+        <div class="ex-item"><span class="ex-num">5</span><div class="ex-main"><div class="ex-q">Hind ______ because of school rules. <i>(her / red / didn't / dyed / get / hair)</i></div><div class="ex-a">→ Hind <b>didn't get her hair dyed red</b>.</div><div class="ex-tr">لم تصبغ هند شعرها بالأحمر بسبب قوانين المدرسة.</div></div></div>
+        <div class="ex-item"><span class="ex-num">6</span><div class="ex-main"><div class="ex-q">Don't worry, ______ in one day or two. <i>(I'll / fixed / your / get / car)</i></div><div class="ex-a">→ I'll <b>get your car fixed</b> in one day or two.</div><div class="ex-tr">لا تقلق، سأصلح سيارتك خلال يوم أو يومين.</div></div></div>
+        <div class="ex-item"><span class="ex-num">7</span><div class="ex-main"><div class="ex-q">We ______ this week, so we're staying at a hotel. <i>(having / are / our / painted / flat)</i></div><div class="ex-a">→ We <b>are having our flat painted</b> this week, so we're staying at a hotel.</div><div class="ex-tr">نحن ندهن شقتنا هذا الأسبوع، لذلك نبيت في فندق.</div></div></div>
+        <div class="ex-item"><span class="ex-num">8</span><div class="ex-main"><div class="ex-q">I ______ to the picnic because he didn't want to. <i>(go / make / didn't / Hazem)</i></div><div class="ex-a">→ I <b>didn't make Hazem go</b> to the picnic because he didn't want to.</div><div class="ex-tr">لم أُجبر حازماً على الذهاب إلى النزهة لأنه لم يرد.</div></div></div>
+        <div class="ex-note"><b>ملاحظة الأستاذ:</b> هاي الصيغة جديدة ومهمة — رتّب الكلمات كاملة وانتبه للمبني للمجهول في طريقة الرتب.</div>
+      </div>
+      <div class="exbook">
+        <div class="exbook-bar">📘 تمرين H ص 35 — Rewrite the sentences using the correct form of get, have or make<div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="exbook-sub">أعد كتابة الجمل مستخدماً الصيغة الصحيحة من <b>get / have / make</b>.</div>
+        <div class="ex-item"><span class="ex-num">1</span><div class="ex-main"><div class="ex-q">Somebody stole their television.</div><div class="ex-a">→ They <b>had their television stolen</b>.</div><div class="ex-tr">أحدهم سرق تلفازهم.</div></div></div>
+        <div class="ex-item"><span class="ex-num">2</span><div class="ex-main"><div class="ex-q">My father asked somebody to fix the computer.</div><div class="ex-a">→ My father <b>had / got the computer fixed</b>.</div><div class="ex-tr">طلب أبي من أحدهم إصلاح الحاسوب.</div></div></div>
+        <div class="ex-item"><span class="ex-num">3</span><div class="ex-main"><div class="ex-q">My mother told me to turn down the music.</div><div class="ex-a">→ My mother <b>made me turn down</b> the music.</div><div class="ex-tr">أخبرتني أمي أن أخفض صوت الموسيقى.</div></div></div>
+        <div class="ex-item"><span class="ex-num">4</span><div class="ex-main"><div class="ex-q">He asked somebody to cut his hair.</div><div class="ex-a">→ He <b>had / got his hair cut</b>.</div><div class="ex-tr">طلب من أحدهم أن يقص شعره.</div></div></div>
+        <div class="ex-item"><span class="ex-num">5</span><div class="ex-main"><div class="ex-q">Yesterday, my father asked somebody to clean the car.</div><div class="ex-a">→ Yesterday, my father <b>had / got the car cleaned</b>.</div><div class="ex-tr">بالأمس، طلب أبي من أحدهم تنظيف السيارة.</div></div></div>
+        <div class="ex-note"><b>خلصت القواعد!</b> هسه راح نبلش بالقطع.</div>
+      </div>
     </div>
   </article>
 </section>
@@ -904,6 +1014,13 @@ footer b{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-backg
     <button class="vbtn" data-g="g4">🎩 رسمي ↔ غير رسمي</button>
     <button class="vbtn" data-g="g5">🔤 أكمل الحروف المفقودة</button>
     <button class="vbtn" data-g="g6">🧩 عبارات مهمة</button>
+    <button class="vbtn" data-g="g7">📞 مكالمة هاتفية (D)</button>
+    <button class="vbtn" data-g="g8">🔗 وصل الجمل (E ص 44)</button>
+    <button class="vbtn" data-g="g9">📖 كلمات بالخط العريض</button>
+    <button class="vbtn" data-g="g10">✅ اختر الصحيح (Rev. A)</button>
+    <button class="vbtn" data-g="g11">🚗 أكمل بالفعل (Rev. B)</button>
+    <button class="vbtn" data-g="g12">🔗 وصل (Grammar D)</button>
+    <button class="vbtn" data-g="g13">⏽ ضع دائرة (Grammar E)</button>
   </div>
   <div class="vocab-grid" id="vocab-grid"></div>
 </section>
@@ -972,14 +1089,24 @@ document.querySelectorAll('.rule,.passage,.stat,.vcard').forEach(card=>{
   card.addEventListener('mouseleave',()=>{card.style.transform='';});
 });
 
-/* ===== أكورديون القطع ===== */
+/* ===== أكورديون القطع — ارتفاع ديناميكي بدون أي تقطيع ===== */
+function fitAA(aa){const inn=aa.querySelector('.aa-in')||aa;aa.style.maxHeight=(inn.scrollHeight+40)+'px';}
+function openQA(qa){
+  qa.parentElement.querySelectorAll('.qa.open').forEach(o=>{o.classList.remove('open');o.querySelector('.aa').style.maxHeight='';});
+  qa.classList.add('open');
+  const aa=qa.querySelector('.aa');
+  fitAA(aa);
+  setTimeout(()=>{if(qa.classList.contains('open'))fitAA(aa);},560);
+}
 document.querySelectorAll('.qa .qq').forEach(q=>{
   q.addEventListener('click',()=>{
-    const qa=q.parentElement, open=qa.classList.contains('open');
-    qa.parentElement.querySelectorAll('.qa.open').forEach(o=>o.classList.remove('open'));
-    if(!open)qa.classList.add('open');
+    const qa=q.parentElement, wasOpen=qa.classList.contains('open');
+    if(wasOpen){qa.classList.remove('open');qa.querySelector('.aa').style.maxHeight='';return;}
+    openQA(qa);
   });
 });
+window.addEventListener('resize',()=>document.querySelectorAll('.qa.open .aa').forEach(fitAA));
+document.querySelectorAll('.exbook').forEach(b=>[...b.querySelectorAll('.ex-item')].forEach((it,i)=>it.style.animationDelay=(i*0.055)+'s'));
 
 /* ===== تمييز الروابط بالتنقل ===== */
 const secs=['grammar','passages','vocab','quiz'].map(id=>document.getElementById(id));
@@ -1050,6 +1177,68 @@ const VOCAB={
     {en:'speeding ticket',ar:'مخالفة سرعة'},
     {en:'radar speed gun',ar:'جهاز رادار لقياس السرعة'},
     {en:'conveyor belt',ar:'حزام ناقل'}
+  ],
+  g7:[
+    {en:'Could I speak to Mr Hazem?',ar:'هل يمكنني أن أتحدث مع السيد حازم؟'},
+    {en:'May I ask who\u2019s calling?',ar:'هل يمكنني أن أسأل من المتصل؟'},
+    {en:'This is Samir Esam.',ar:'أنا سمير عصام (هذا سمير عصام يتحدث).'},
+    {en:'Just a moment, please.',ar:'لحظة واحدة من فضلك.'},
+    {en:'Is that Mr Hazem?',ar:'هل أنت السيد حازم؟'},
+    {en:'I\u2019m calling about your advert in yesterday\u2019s paper.',ar:'أتصل بخصوص إعلانكم في جريدة الأمس.'},
+    {en:'Would you like to come in for an appointment?',ar:'هل تحب أن تأتي لموعد؟'},
+    {en:'What is a good time?',ar:'ما الوقت المناسب؟'}
+  ],
+  g8:[
+    {en:'You shouldn\u2019t have any trouble doing the work',ar:'→ because it\u2019s very easy. — لن تواجه أي مشكلة في العمل لأنه سهل جداً.'},
+    {en:'It shouldn\u2019t take me more than 15 minutes to drive there',ar:'→ because there isn\u2019t much traffic. — لن يستغرق الوصول أكثر من 15 دقيقة لأن الطريق غير مزداحم.'},
+    {en:'They should be very comfortable',ar:'→ because it\u2019s a very nice hotel. — سيكونون مرتاحين جداً لأنه فندق جميل جداً.'},
+    {en:'I can speak English and Arabic',ar:'→ so I should be able to talk to most of the visitors. — أتحدث الإنجليزية والعربية لذا أستطيع الحديث مع معظم الزوار.'},
+    {en:'If he\u2019s used computers before',ar:'→ he should know how to use this software. — إذا كان استخدم حاسوباً من قبل، فيجب أن يعرف كيف يستخدم هذا البرنامج.'},
+    {en:'If you send the letter today',ar:'→ she should get it by Monday. — إذا أرسلت الرسالة اليوم، فيجب أن تصلها قبل يوم الاثنين.'}
+  ],
+  g9:[
+    {en:'branches — parts',ar:'فروع — أجزاء'},
+    {en:'join — become a member of',ar:'ينضم — يصبح عضواً'},
+    {en:'install — put in',ar:'ينصب — يثبت'},
+    {en:'maintain — make sure it keeps working',ar:'يقوم بصيانته — يتأكد أنها تعمل بشكل صحيح'},
+    {en:'officer — someone in a higher position',ar:'ضابط — شخص ذو رتبة أعلى'},
+    {en:'supervise — be in charge of',ar:'يشرف — مسؤول عن'},
+    {en:'civilian — outside of military',ar:'مدني — خارج الجيش'}
+  ],
+  g10:[
+    {en:'The Land Force, the Navy and the Air Force are all branches / types of the military. \u2714 branches',ar:'القوة البرية والأسطول والقوة الجوية كلها فروع من الجيش.'},
+    {en:'You must be 18 years old to belong / join the military. \u2714 join',ar:'يجب أن تكون بعمر 18 سنة للانضمام إلى الجيش.'},
+    {en:'The military needs people to care for / maintain its equipment and vehicles. \u2714 maintain',ar:'الجيش يحتاج أشخاصاً لصيانة معداته ومركباته.'},
+    {en:'If you pass this test, you have more responsibility and you investigate / supervise other people. \u2714 supervise',ar:'إذا نجحت بهذا الاختبار، ستكون مسئوليتك أكبر وتشرف على أشخاص آخرين.'},
+    {en:'In the military, you can take a test to become an officer / official. \u2714 officer',ar:'في الجيش، يمكنك أن تخض اختباراً لتصبح ضابطاً.'},
+    {en:'When you leave the military, your training can help you find a criminal / civilian job. \u2714 civilian',ar:'عندما تترك الجيش، يمكن أن يساعدك تدريبك في العثور على وظيفة مدنية.'}
+  ],
+  g11:[
+    {en:'Drivers must obey the speed limit.',ar:'يجب على السائقين الالتزام بالحد الأقصى للسرعة.'},
+    {en:'You mustn\u2019t drive without your seat belt on.',ar:'لا يجب أن تقود السيارة بدون ارتداء حزام الأمان.'},
+    {en:'Your car mustn\u2019t have broken lights.',ar:'لا يجب أن تحتوي سيارتك على أضواء مكسورة.'},
+    {en:'You can take the bus, so you don\u2019t have to take your car.',ar:'يمكنك أخذ الحافلة، لذلك ليس عليك أخذ سيارتك.'},
+    {en:'When you ride a motorcycle, you must put on / wear a helmet.',ar:'عندما تركب دراجة نارية، يجب أن ترتدي خوذة.'},
+    {en:'You must pay a fine when you get a ticket.',ar:'عليك دفع غرامة عند حصولك على مخالفة.'},
+    {en:'You must slow down at a roundabout, but you don\u2019t have to stop.',ar:'عليك الإبطاء عند الدوار، لكن ليس عليك التوقف.'},
+    {en:'You must let people cross the street at a pedestrian crossing.',ar:'عليك السماح للناس بعبور الشارع عند ممر المشاة.'},
+    {en:'If you commit / do a crime, the police will arrest you.',ar:'إذا ارتكبت جريمة، ستقوم الشرطة باعتقالك.'}
+  ],
+  g12:[
+    {en:'I must get up early tomorrow',ar:'→ because I don\u2019t want to be late again. — يجب أن أستيقظ مبكراً غداً لأنني لا أريد أن أتأخر مرة أخرى.'},
+    {en:'You needn\u2019t take so much baggage',ar:'→ on a weekend trip. — لا تحتاج لأخذ حقائب كثيرة في رحلة نهاية الأسبوع.'},
+    {en:'We mustn\u2019t forget',ar:'→ to take our passports. — يجب ألا ننسى أخذ جوازاتنا.'},
+    {en:'You need to get a special licence',ar:'→ to drive a lorry. — تحتاج لرخصة خاصة لقيادة شاحنة.'},
+    {en:'She has to',ar:'→ wear a uniform at her new job. — عليها ارتداء الزي الرسمي في عملها الجديد.'},
+    {en:'I don\u2019t have to',ar:'→ leave so soon. — ليس عليّ أن أرحل بهذه السرعة.'}
+  ],
+  g13:[
+    {en:'We left two hours early. We should / shouldn\u2019t miss the plane. \u2714 shouldn\u2019t (نفي)',ar:'خرجنا بساعتين مبكراً، لذا لا يفترض أن نفوت الطائرة.'},
+    {en:'He studied hard. He should / shouldn\u2019t fail the exam. \u2714 shouldn\u2019t (نفي)',ar:'درس بجد، لذا لا يفترض أن يرسب بالاختبار.'},
+    {en:'She\u2019s in 6th Preparatory. She should / shouldn\u2019t graduate this summer. \u2714 should (مثبت)',ar:'هي بالسادس الإعدادي، فيفترض أن تتخرج في هذا الصيف.'},
+    {en:'The police found fingerprints at the scene. They should / shouldn\u2019t arrest the thief soon. \u2714 should (مثبت)',ar:'وجدت الشرطة بصمات في مكان الجريمة، فيفترض أن يعتقلوا اللص قريباً.'},
+    {en:'He learnt about computers in the military. He should / shouldn\u2019t be able to help me fix mine. \u2714 should (مثبت)',ar:'تعلم عن الحواسيب في الجيش، فيفترض أن يستطيع مساعدتي في إصلاح حاسوبي.'},
+    {en:'There are security cameras in the building. The security guard should / shouldn\u2019t see if anyone comes in. \u2714 should (مثبت)',ar:'هناك كاميرات مراقبة بالمبنى، فيفترض أن يرى الحارس من يدخل.'}
   ]
 };
 const vg=document.getElementById('vocab-grid');
