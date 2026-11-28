@@ -261,6 +261,53 @@ h1.title{font-family:'Cairo';font-size:clamp(2.2rem,6vw,4.2rem);font-weight:900;
 footer{text-align:center;color:var(--muted);padding:40px 20px 50px;font-size:.85rem;border-top:1px solid var(--card-border)}
 footer b{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 
+/* ===== ترقية 3D والحركة الشاملة ===== */
+.badge{animation:badgeIn .55s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes badgeIn{from{transform:scale(.65) translateY(8px)}to{transform:scale(1) translateY(0)}}
+.chip,.plus{animation-name:chipSafe}
+@keyframes chipSafe{from{opacity:.35;transform:translateY(16px) rotateX(45deg)}to{opacity:1;transform:none}}
+.explain,.example,.hint,.khut,.khut-mini,.ansbox,.steps .step{position:relative;transform-style:preserve-3d;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 12px 28px rgba(0,0,0,.28);
+  transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s,background .35s}
+.explain:hover,.hint:hover,.khut-mini:hover{transform:perspective(800px) rotateX(2deg) rotateY(-2.5deg) translateY(-3px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 20px 44px rgba(0,0,0,.42)}
+.explain::before,.khut::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.08),transparent 35%,transparent 65%,rgba(255,255,255,.06));
+  animation:sheen 7s linear infinite}
+@keyframes sheen{0%,100%{opacity:.3}50%{opacity:.85}}
+.steps .step{border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.035);padding:12px 16px;margin-bottom:10px}
+.steps .step:hover{transform:perspective(700px) rotateY(-3deg) translateY(-2px);background:rgba(255,255,255,.07);
+  box-shadow:0 16px 34px rgba(0,0,0,.4)}
+.example{transition:border-color .3s}
+.example:hover{border-color:rgba(34,211,238,.45)}
+.example .q,.example .a{transition:background .3s}
+.example:hover .q{background:rgba(34,211,238,.1)}
+.example:hover .a{background:rgba(52,211,153,.14)}
+.blank{display:inline-block;min-width:72px;padding:0 6px;border-bottom:2px dashed rgba(255,209,102,.75);color:var(--gold);
+  font-weight:800;animation:blankPulse 1.7s ease-in-out infinite}
+@keyframes blankPulse{0%,100%{border-color:rgba(255,209,102,.35)}50%{border-color:#ffd166;text-shadow:0 0 14px rgba(255,209,102,.65)}}
+.qa .num{color:var(--gold);background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.3);border-radius:10px;padding:3px 9px;animation:kick 3.2s ease-in-out infinite}
+@keyframes kick{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.05)}}
+.qa-ico{display:inline-block;margin-inline-end:7px;animation:bob 2.3s ease-in-out infinite}
+.qa.open .ansbox{animation:okPulse .7s}
+@keyframes okPulse{0%{transform:scale(.96)}55%{transform:scale(1.02)}100%{transform:scale(1)}}
+.rule-ico{animation:floaty 4s ease-in-out infinite,icoGlow 3.2s ease-in-out infinite}
+@keyframes icoGlow{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.4)}50%{box-shadow:0 12px 38px rgba(255,93,143,.5)}}
+.sec-head h2::after{content:"";display:block;width:96px;height:4px;margin:14px auto 0;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold),var(--pink),var(--violet));background-size:200%;animation:slide 3s linear infinite}
+@keyframes slide{to{background-position:200% center}}
+.sec-head .kicker{animation:kick 2.8s ease-in-out infinite}
+.particles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.pt{position:absolute;bottom:-24px;border-radius:50%;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:.9}100%{opacity:0;transform:translateY(-112vh) rotate(320deg)}}
+.bg-shapes{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;perspective:900px}
+.shape3d{position:absolute;display:block;animation:floaty 7s ease-in-out infinite}
+.cube3d{width:26px;height:26px;border:2px solid rgba(77,163,255,.45);border-radius:7px;animation:spin3d 10s linear infinite}
+.ring3d{width:34px;height:34px;border:3px solid rgba(255,93,143,.4);border-radius:50%;border-top-color:transparent;animation:spin3d 8s linear infinite reverse}
+.tri3d{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:23px solid rgba(167,139,250,.35)}
+@keyframes spin3d{from{transform:rotate3d(1,1,0,0deg)}to{transform:rotate3d(1,1,0,360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}.reveal{opacity:1;transform:none}.step{opacity:1;transform:none}}
+
 @media (max-width:640px){
   .example{grid-template-columns:1fr}
   .rule-num{display:none}
@@ -293,8 +340,8 @@ footer b{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-backg
 <header>
   <div>
     <div class="hero-badges">
-      <span class="badge">🛡️ Police &amp; Safety — الشرطة والسلامة</span>
-      <span class="badge">⭐ الوحدة الثانية</span>
+      <span class="badge">🛡️ الشرطة والسلامة — <bdi dir="ltr">Police &amp; Safety</bdi></span>
+      <span class="badge">⭐ الوحدة الثانية — <bdi dir="ltr">Unit 2</bdi></span>
       <span class="badge">🎯 مراجعة نهائية وزارية</span>
     </div>
     <div class="hero-3d"><div class="book" title="Unit 2"></div></div>
@@ -659,17 +706,17 @@ footer b{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-backg
       <div class="khut">
         <div class="khut-bar">🧩 خمط من سؤال — أكمل الجُمل (Exercise B)<div class="dots"><i></i><i></i><i></i></div></div>
         <div class="khut-body">
-          <div class="line"><span class="lbl lbl-q">1</span> Police officers can also <span class="hl">______ traffic</span> so that drivers stay safe.</div>
+          <div class="line"><span class="lbl lbl-q">1</span> Police officers can also <span class="hl"><span class="blank">______</span> traffic</span> so that drivers stay safe.</div>
           <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">direct</span> — يوجّه</div>
-          <div class="line"><span class="lbl lbl-q">2</span> Police officers use ______ to make sure people are <span class="hl">not driving too fast</span>.</div>
+          <div class="line"><span class="lbl lbl-q">2</span> Police officers use <span class="blank">______</span> to make sure people are <span class="hl">not driving too fast</span>.</div>
           <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">radar speed guns</span> — رادارات السرعة</div>
-          <div class="line"><span class="lbl lbl-q">3</span> In a crime scene, they try to find ______ like <span class="hl">fingerprints and footprints</span>.</div>
+          <div class="line"><span class="lbl lbl-q">3</span> In a crime scene, they try to find <span class="blank">______</span> like <span class="hl">fingerprints and footprints</span>.</div>
           <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">evidence</span> — دليل</div>
-          <div class="line"><span class="lbl lbl-q">4</span> They also ______ <span class="hl">witnesses</span> who might have some important information.</div>
+          <div class="line"><span class="lbl lbl-q">4</span> They also <span class="blank">______</span> <span class="hl">witnesses</span> who might have some important information.</div>
           <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">interview</span> — يستجوب</div>
-          <div class="line"><span class="lbl lbl-q">5</span> Police officers not only <span class="hl">solve</span> crimes but also ______ them.</div>
+          <div class="line"><span class="lbl lbl-q">5</span> Police officers not only <span class="hl">solve</span> crimes but also <span class="blank">______</span> them.</div>
           <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">prevent</span> — يمنعون</div>
-          <div class="line"><span class="lbl lbl-q">6</span> For example, they watch <span class="hl">crowded places</span> where ______ might act.</div>
+          <div class="line"><span class="lbl lbl-q">6</span> For example, they watch <span class="hl">crowded places</span> where <span class="blank">______</span> might act.</div>
           <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">pickpockets</span> — نشالون</div>
         </div>
         <div class="khut-note">لاحظ: كل جواب ماخوذ من الكلمات المفتاحية بالسؤال نفسه — <b>not driving too fast</b> ← رادار، <b>fingerprints and footprints</b> ← evidence، <b>crowded places</b> ← pickpockets.</div>
@@ -816,21 +863,21 @@ footer b{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-backg
       <div class="khut">
         <div class="khut-bar">🧩 خمط من سؤال — أكمل الجُمل (Exercise C)<div class="dots"><i></i><i></i><i></i></div></div>
         <div class="khut-body">
-          <div class="line"><span class="lbl lbl-q">1</span> The first use of radar was to find <span class="hl">airplanes</span> and ______ in a war.</div>
+          <div class="line"><span class="lbl lbl-q">1</span> The first use of radar was to find <span class="hl">airplanes</span> and <span class="blank">______</span> in a war.</div>
           <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">ships</span> — السفن</div>
-          <div class="line"><span class="lbl lbl-q">2</span> A radar speed gun sends radio waves, which <span class="hl">hit the car</span> and ______ back.</div>
+          <div class="line"><span class="lbl lbl-q">2</span> A radar speed gun sends radio waves, which <span class="hl">hit the car</span> and <span class="blank">______</span> back.</div>
           <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">bounce</span> — ترتد</div>
-          <div class="line"><span class="lbl lbl-q">3</span> Radar speed guns work in both directions, so you <span class="hl">can get a</span> ______ even after you've passed the police officer.</div>
+          <div class="line"><span class="lbl lbl-q">3</span> Radar speed guns work in both directions, so you <span class="hl">can get a</span> <span class="blank">______</span> even after you've passed the police officer.</div>
           <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">ticket</span> — مخالفة</div>
-          <div class="line"><span class="lbl lbl-q">4</span> Radar speed guns can be ______ or <span class="hl">fitted</span> in police cars.</div>
+          <div class="line"><span class="lbl lbl-q">4</span> Radar speed guns can be <span class="blank">______</span> or <span class="hl">fitted</span> in police cars.</div>
           <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">hand-held</span> — محمولة باليد</div>
-          <div class="line"><span class="lbl lbl-q">5</span> The police know who broke the law <span class="hl">by checking</span> the ______ of the car in photos.</div>
+          <div class="line"><span class="lbl lbl-q">5</span> The police know who broke the law <span class="hl">by checking</span> the <span class="blank">______</span> of the car in photos.</div>
           <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">number plate</span> — لوحة الأرقام</div>
-          <div class="line"><span class="lbl lbl-q">6</span> <span class="hl">Apps</span> that tell you about speed cameras aren't always ______.</div>
+          <div class="line"><span class="lbl lbl-q">6</span> <span class="hl">Apps</span> that tell you about speed cameras aren't always <span class="blank">______</span>.</div>
           <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">reliable</span> — موثوقة</div>
-          <div class="line"><span class="lbl lbl-q">7</span> Radar detectors are not permitted in many places, so you <span class="hl">can receive</span> a ______ for having one.</div>
+          <div class="line"><span class="lbl lbl-q">7</span> Radar detectors are not permitted in many places, so you <span class="hl">can receive</span> a <span class="blank">______</span> for having one.</div>
           <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">fine</span> — غرامة</div>
-          <div class="line"><span class="lbl lbl-q">8</span> If radar guns are properly checked and fixed regularly, radar speed guns rarely make ______.</div>
+          <div class="line"><span class="lbl lbl-q">8</span> If radar guns are properly checked and fixed regularly, radar speed guns rarely make <span class="blank">______</span>.</div>
           <div class="line"><span class="lbl lbl-a">الجواب</span> <span class="hl">mistakes</span> — أخطاء</div>
         </div>
         <div class="khut-note">أكمل الجُمل راح تجي من القطعة حرفياً — الكلمة المظللة بالسؤال هي <b>مفتاح التلميح</b>: دوّر جملتها بالقطعة وانسخ الكلمة الناقصة.</div>
@@ -1132,6 +1179,48 @@ $('q-restart').onclick=()=>{
   showQ();
 };
 showQ();
+
+/* ===== أيقونات متحركة لكل سؤال حسب نوعه ===== */
+const QICONS=[[/True \(T\)|False \(F\)/,'⚖️'],[/^Who/,'👤'],[/^What/,'❓'],[/^Why/,'🤔'],[/^When/,'⏰'],[/^Where/,'📍'],[/^How/,'🛠️'],[/^Find/,'🔍'],[/^Complete/,'✏️'],[/^Read/,'📖'],[/^Rewrite/,'✍️'],[/^Match/,'🔗'],[/^Circle/,'⭕'],[/^Choose/,'✅'],[/^Listen/,'🎧'],[/^I think|^I've/,'💬']];
+document.querySelectorAll('.qa .qq .t').forEach(t=>{
+  const en=t.querySelector('.en');if(!en||en.querySelector('.qa-ico'))return;
+  let ic='💬';
+  for(const[r,i]of QICONS){if(r.test(en.textContent)){ic=i;break;}}
+  const s=document.createElement('span');s.className='qa-ico';s.textContent=ic;
+  en.prepend(s);
+});
+
+/* ===== جزيئات ضوئية صاعدة بالخلفية ===== */
+const pWrap=document.createElement('div');pWrap.className='particles';
+const pCols=['#4da3ff','#ff5d8f','#a78bfa','#34d399','#ffd166','#22d3ee'];
+for(let i=0;i<18;i++){
+  const d=document.createElement('i');d.className='pt';
+  const sz=4+Math.random()*7,cl=pCols[i%pCols.length];
+  d.style.cssText='left:'+(Math.random()*100)+'%;width:'+sz+'px;height:'+sz+'px;background:'+cl+';box-shadow:0 0 '+(sz*2.4)+'px '+cl+';animation-duration:'+(9+Math.random()*14)+'s;animation-delay:-'+(Math.random()*22)+'s';
+  pWrap.appendChild(d);
+}
+document.body.appendChild(pWrap);
+
+/* ===== أشكال ثلاثية الأبعاد عائمة ===== */
+const bsh=document.createElement('div');bsh.className='bg-shapes';
+const kinds=['cube3d','ring3d','tri3d'];
+for(let i=0;i<12;i++){
+  const d=document.createElement('i');d.className='shape3d '+kinds[i%3];
+  d.style.cssText='left:'+(4+Math.random()*90)+'%;top:'+(3+Math.random()*90)+'%;opacity:'+(0.35+Math.random()*0.4).toFixed(2)+';animation-delay:-'+(Math.random()*7).toFixed(1)+'s;animation-duration:'+(5+Math.random()*5).toFixed(1)+'s';
+  bsh.appendChild(d);
+}
+document.body.appendChild(bsh);
+
+/* ===== عدادات الهيرو المتحركة ===== */
+document.querySelectorAll('.stat b').forEach(b=>{
+  const orig=b.textContent,target=parseInt(orig)||0;if(!target)return;
+  const plus=orig.includes('+');let v=0;
+  const iv=setInterval(()=>{
+    v+=Math.max(1,Math.ceil(target/22));
+    if(v>=target){v=target;clearInterval(iv);}
+    b.textContent=v+(plus?'+':'');
+  },45);
+});
 </script>
 </body>
 </html>
